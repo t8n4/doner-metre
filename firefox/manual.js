@@ -1,14 +1,14 @@
 (() => {
   "use strict";
-  const D=globalThis.DonerMetre,api=globalThis.chrome||globalThis.browser;
-  if(!D||!api)return;
+  const D=globalThis.DonerMetre,B=globalThis.DonerBasket,api=globalThis.chrome||globalThis.browser;
+  if(!D||!B||!api)return;
   const $=id=>document.getElementById(id);
   const texts={
-    tr:{subbrand:"Fiyatı yemeğe çevir.",language:"Dil",eyebrow:"MANUEL DÖNÜŞTÜRÜCÜ",title:"Bu fiyat kaç yemek eder?",intro:"Fiyatı gir, karşılığını hesapla ve kendi paylaşım kartını oluştur.",inputs:"Fiyat bilgileri",amount:"Tutar",currency:"Para birimi",product:"Ürün adı (isteğe bağlı)",productExample:"Örneğin: Oyun konsolu",settingsHint:"Yemek fiyatları, gramajlar ve kurlar eklenti ayarlarından alınır.",results:"Yemek karşılığı",cardEyebrow:"PAYLAŞ",cardTitle:"Paylaşım kartı",emptyCard:"Geçerli bir fiyat girince kart burada oluşur.",download:"PNG indir",copy:"Görseli kopyala",footer:"Kart tamamen cihazında oluşturulur. Sonuçlar yaklaşık değerlerdir.",invalid:"Geçerli bir fiyat gir.",rate:"Bu para birimi için geçerli kur yok. Başka bir para birimi seçebilir veya eklenti ayarlarından kurları güncelleyebilirsin.",noFood:"Eklenti ayarlarından en az bir yemek seç.",selected:"Seçilen metin",verify:"Birden fazla fiyat bulundu; ilk fiyatı kullandık. Kontrol edebilirsin.",assumed:"Para birimi bulunamadı. Tutarı ve para birimini kontrol et.",missing:"Fiyat bulunamadı. Aşağıdaki alanlara elle girebilirsin.",cardDefault:"Bu fiyat kaç yemek eder?",worth:"YEMEK KARŞILIĞI",disclaimer:"Yaklaşık karşılık · Döner Metre",copied:"Görsel panoya kopyalandı.",copyFailed:"Panoya kopyalanamadı. PNG dosyasını indirip paylaşabilirsin.",downloaded:"PNG dosyası hazır.",renderFailed:"Kart oluşturulamadı. Tekrar deneyebilirsin."},
-    en:{subbrand:"Turn prices into food.",language:"Language",eyebrow:"MANUAL CONVERTER",title:"How much food is this worth?",intro:"Enter a price, calculate its food equivalents and make your own share card.",inputs:"Price details",amount:"Amount",currency:"Currency",product:"Product name (optional)",productExample:"Example: Game console",settingsHint:"Food prices, portions and exchange rates come from your extension settings.",results:"Food equivalents",cardEyebrow:"SHARE",cardTitle:"Share card",emptyCard:"Your card appears here when you enter a valid price.",download:"Download PNG",copy:"Copy image",footer:"The card is generated on your device. Results are approximate.",invalid:"Enter a valid price.",rate:"No valid exchange rate is available for this currency. Choose another currency or update the rates in extension settings.",noFood:"Select at least one food in the extension settings.",selected:"Selected text",verify:"Multiple prices were found; the first one is used. Please double-check.",assumed:"No currency was detected. Check the amount and currency.",missing:"No price was detected. Enter one below.",cardDefault:"How much food is this worth?",worth:"FOOD EQUIVALENT",disclaimer:"Approximate equivalents · Döner Metre",copied:"Image copied to your clipboard.",copyFailed:"Could not copy the image. Download the PNG and share it instead.",downloaded:"PNG file ready.",renderFailed:"Couldn't create the card. Try again."}
+    tr:{subbrand:"Fiyatı yemeğe çevir.",language:"Dil",eyebrow:"MANUEL DÖNÜŞTÜRÜCÜ",title:"Bu fiyat kaç yemek eder?",intro:"Fiyatı gir, karşılığını hesapla ve kendi paylaşım kartını oluştur.",inputs:"Fiyat bilgileri",amount:"Tutar",currency:"Para birimi",product:"Ürün adı (isteğe bağlı)",productExample:"Örneğin: Oyun konsolu",settingsHint:"Yemek fiyatları, gramajlar ve kurlar eklenti ayarlarından alınır.",results:"Yemek karşılığı",cardEyebrow:"PAYLAŞ",cardTitle:"Paylaşım kartı",emptyCard:"Geçerli bir fiyat girince kart burada oluşur.",download:"PNG indir",copy:"Görseli kopyala",footer:"Kart tamamen cihazında oluşturulur. Sonuçlar yaklaşık değerlerdir.",invalid:"Geçerli bir fiyat gir.",rate:"Bu para birimi için geçerli kur yok. Başka bir para birimi seçebilir veya eklenti ayarlarından kurları güncelleyebilirsin.",noFood:"Eklenti ayarlarından en az bir yemek seç.",selected:"Seçilen metin",verify:"Birden fazla fiyat bulundu; ilk fiyatı kullandık. Kontrol edebilirsin.",assumed:"Para birimi bulunamadı. Tutarı ve para birimini kontrol et.",missing:"Fiyat bulunamadı. Aşağıdaki alanlara elle girebilirsin.",cardDefault:"Bu fiyat kaç yemek eder?",worth:"YEMEK KARŞILIĞI",disclaimer:"Yaklaşık karşılık · Döner Metre",copied:"Görsel panoya kopyalandı.",copyFailed:"Panoya kopyalanamadı. PNG dosyasını indirip paylaşabilirsin.",downloaded:"PNG dosyası hazır.",renderFailed:"Kart oluşturulamadı. Tekrar deneyebilirsin.",addBasket:"Sepete ekle",viewBasket:"Sepeti aç",basketAdded:"Ürün Döner Sepetine eklendi.",basketFailed:"Sepete eklenemedi. Fiyatı kontrol et veya sepeti boşalt."},
+    en:{subbrand:"Turn prices into food.",language:"Language",eyebrow:"MANUAL CONVERTER",title:"How much food is this worth?",intro:"Enter a price, calculate its food equivalents and make your own share card.",inputs:"Price details",amount:"Amount",currency:"Currency",product:"Product name (optional)",productExample:"Example: Game console",settingsHint:"Food prices, portions and exchange rates come from your extension settings.",results:"Food equivalents",cardEyebrow:"SHARE",cardTitle:"Share card",emptyCard:"Your card appears here when you enter a valid price.",download:"Download PNG",copy:"Copy image",footer:"The card is generated on your device. Results are approximate.",invalid:"Enter a valid price.",rate:"No valid exchange rate is available for this currency. Choose another currency or update the rates in extension settings.",noFood:"Select at least one food in the extension settings.",selected:"Selected text",verify:"Multiple prices were found; the first one is used. Please double-check.",assumed:"No currency was detected. Check the amount and currency.",missing:"No price was detected. Enter one below.",cardDefault:"How much food is this worth?",worth:"FOOD EQUIVALENT",disclaimer:"Approximate equivalents · Döner Metre",copied:"Image copied to your clipboard.",copyFailed:"Could not copy the image. Download the PNG and share it instead.",downloaded:"PNG file ready.",renderFailed:"Couldn't create the card. Try again.",addBasket:"Add to basket",viewBasket:"View basket",basketAdded:"Item added to Döner Basket.",basketFailed:"Could not add the item. Check the price or make room in the basket."}
   };
   let storage={},lang="tr",selectedText="",selectionHint="",initialized=false;
-  let generation=0,timer=null,cardReady=false;
+  let generation=0,timer=null,cardReady=false,basketBusy=false;
   const iconCache=new Map();let logoPromise=null;
   function t(key){return texts[lang][key];}
   function localization(){
@@ -161,6 +161,7 @@
     if(timer!==null){clearTimeout(timer);timer=null;}
     const settings=D.normalize({...storage,lang});
     const amount=D.number($("amount").value),currency=$("currency").value;
+    $("add-basket").disabled=basketBusy||amount===null||!B.create({price:amount,currency,quantity:1});
     let error="",parts=[];
     if(amount===null||!Number.isFinite(amount))error=t("invalid");
     else if(!(settings.rates[currency]>0)||!Number.isFinite(amount*settings.rates[currency]))error=t("rate");
@@ -189,18 +190,30 @@
     try{await navigator.clipboard.write([new ClipboardItem({"image/png":getBlob()})]);$("card-status").textContent=t("copied");}
     catch{$("card-status").textContent=t("copyFailed");}
   });
+  $("add-basket").addEventListener("click",async()=>{
+    if(basketBusy)return;
+    const price=D.number($("amount").value),currency=$("currency").value;
+    if(price===null||!B.create({price,currency,quantity:1}))return;
+    basketBusy=true;$("add-basket").disabled=true;$("basket-status").textContent="";
+    try{
+      await B.add(api,{name:$("product").value.trim(),price,currency,quantity:1});
+      $("basket-status").textContent=t("basketAdded");
+    }catch{$("basket-status").textContent=t("basketFailed");}
+    finally{basketBusy=false;const value=D.number($("amount").value);$("add-basket").disabled=value===null||!B.create({price:value,currency:$("currency").value,quantity:1});}
+  });
   $("language").addEventListener("change",()=>{
     lang=$("language").value==="en"?"en":"tr";
     localization();populateCurrencies(D.normalize(storage));refresh();
   });
   for(const id of ["amount","currency","product"]){
-    $(id).addEventListener(id==="currency"?"change":"input",refresh);
+    $(id).addEventListener(id==="currency"?"change":"input",()=>{$("basket-status").textContent="";refresh();});
   }
   api.storage.local.get(null,data=>{
     storage=data||{};lang=storage.lang==="en"?"en":"tr";initSelection();localization();populateCurrencies(D.normalize(storage));initialized=true;refresh();
   });
   api.storage.onChanged.addListener((changes,area)=>{
     if(area!=="local"||!initialized)return;
+    if(Object.keys(changes).every(key=>key===B.KEY))return;
     for(const [key,value] of Object.entries(changes)){if(value.newValue===undefined)delete storage[key];else storage[key]=value.newValue;}
     populateCurrencies(D.normalize(storage));refresh();
   });

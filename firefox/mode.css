@@ -1,0 +1,7 @@
+/* Opt-in text-only concealment. The original price's DOM, box, color,
+   inline CSS and accessibility text stay intact. Removing the marker
+   restores the site's original appearance exactly. */
+:root [data-doner-metre-replaced="1"] {
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+}

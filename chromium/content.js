@@ -17,6 +17,7 @@
   let site=siteFor(settings);
   const active=()=>settings.enabled&&site.enabled;
   const tags=new Map(),dirty=new Set();
+  const replacedPrices=new Set(),MODE_MARK="data-doner-metre-replaced";let modeRevision=0;
   // All rendered indicators live outside the site's content tree, with zero layout footprint.
   const portal=document.createElement("div");portal.setAttribute("data-doner-metre-portal","");
   portal.style.cssText="all:initial!important;position:fixed!important;inset:0 auto auto 0!important;width:0!important;height:0!important;overflow:visible!important;pointer-events:none!important;z-index:2147483645!important;";
@@ -25,11 +26,84 @@
   const visible=new Set();let layoutTimer=null,hoverEl=null,hoverCard=null;
   const setVisible=(tag,on)=>tag.style.setProperty("visibility",on?"visible":"hidden","important");
   const move=(tag,x,y)=>{tag.style.setProperty("left",Math.round(x)+"px","important");tag.style.setProperty("top",Math.round(y)+"px","important");};
-  function removeTag(el){const t=tags.get(el);if(!t)return;t.tag.remove();tags.delete(el);intersection.unobserve(el);visible.delete(el);if(hoverEl===el){hoverEl=null;hideHover();}}
+  function removeTag(el){const t=tags.get(el);if(!t)return;restorePrice(el,t);t.replacement?.remove();t.tag.remove();tags.delete(el);intersection.unobserve(el);visible.delete(el);if(hoverEl===el){hoverEl=null;hideHover();}}
   function priceRect(el){
     const range=document.createRange();range.selectNodeContents(el);
     const rects=[...range.getClientRects()].filter(r=>r.width>1&&r.height>1);
     return rects.length?rects[rects.length-1]:el.getBoundingClientRect();
+  }
+  function restorePrice(el,t=tags.get(el)){
+    if(replacedPrices.delete(el)&&el.getAttribute(MODE_MARK)==="1")el.removeAttribute(MODE_MARK);
+    if(t?.replacement)setVisible(t.replacement,false);
+  }
+  function restoreAllPrices(){for(const el of replacedPrices)restorePrice(el);}
+  function canReplace(el,t,r){
+    if(settings.donerMode!==true||site.mode!=="auto"||t.isOld||t.hits.length!==1||t.modeRevision!==modeRevision||el.hasAttribute(MODE_MARK))return false;
+    // A price that is nested, straddles lines, or includes other text is never
+    // concealed. The original site DOM and all inline style values remain intact.
+    if(el.children.length||!["SPAN","DIV","P","STRONG","B","EM","SMALL","H1","H2","H3","H4","H5","H6","LABEL","TD"].includes(el.tagName))return false;
+    const label=compactText(el),hits=find(label);
+    if(!exact(label)||hits.length!==1||hits[0].value!==t.hits[0].value||hits[0].currency!==t.hits[0].currency)return false;
+    if(el.closest("form,button,input,select,textarea,header,nav,footer,[role='button'],[role='dialog'],[role='alertdialog'],[role='alert'],[aria-pressed],[contenteditable]"))return false;
+    const sensitive=/(?:checkout|basket|cart|payment|wallet|balance|billing|invoice|banking|account|order[-_\s]?summary|subtotal|grand[-_\s]?total|amount[-_\s]?due|shipping|tax|installment|taksit|ödeme|odeme|sepet|bakiye|hesap|fatura|kargo)/i;
+    if(sensitive.test(location.pathname))return false;
+    for(let p=el,i=0;p&&p!==document.body&&i<9;p=p.parentElement,i++){
+      if(sensitive.test([p.getAttribute("id"),p.getAttribute("class"),p.getAttribute("data-testid"),p.getAttribute("aria-label"),p.getAttribute("href")].filter(Boolean).join(" ")))return false;
+    }
+    const css=getComputedStyle(el),range=document.createRange();range.selectNodeContents(el);
+    const rects=[...range.getClientRects()].filter(q=>q.width>1&&q.height>1);
+    if(rects.length!==1||css.visibility!=="visible"||css.opacity==="0"||css.textDecorationLine!=="none"||css.color==="rgba(0, 0, 0, 0)"||css.webkitTextFillColor==="rgba(0, 0, 0, 0)")return false;
+    if(r.left<2||r.top<2||r.right>innerWidth-2||r.bottom>innerHeight-2)return false;
+    // Confirm all points are actually visible and not covered by site UI.
+    for(const [x,y] of [[r.left+1,r.top+1],[r.right-1,r.bottom-1],[(r.left+r.right)/2,(r.top+r.bottom)/2]]){
+      const hit=document.elementFromPoint(x,y);if(!hit||!(hit===el||hit.contains(el)||el.contains(hit)))return false;
+    }
+    return true;
+  }
+  function replacementTag(t,el,r){
+    let tag=t.replacement;
+    if(!tag){
+      tag=document.createElement("span");tag.dataset.donerMetreReplacement="1";tag.style.cssText=hostStyle+"font-size:0!important;line-height:0!important;";
+      tag.setAttribute("aria-hidden","true");tag.attachShadow({mode:"open"});portal.append(tag);t.replacement=tag;
+      const style=document.createElement("style");
+      style.textContent=":host{all:initial}.row{box-sizing:border-box;display:flex;gap:3px;align-items:center;white-space:nowrap;font:600 12px/1 system-ui,sans-serif;padding:0;border:0;background:transparent;color:inherit;overflow:visible}.part{display:inline-flex;gap:2px;align-items:center;font:inherit;color:inherit;white-space:nowrap}.part svg,.part img,.part .doner-icon{display:block;width:14px;height:14px;flex:none}.part .doner-emoji{font-size:inherit;line-height:1}";
+      tag.shadowRoot.append(style);
+    }
+    const css=getComputedStyle(el),row=t.tag.shadowRoot.querySelector(".row").cloneNode(true),px=Math.max(10,Math.min(site.size==="large"?20:site.size==="small"?12:15,Math.floor(parseFloat(css.fontSize)||12),Math.floor(r.height)-2));
+    row.style.fontSize=px+"px";row.style.fontWeight=css.fontWeight;row.style.color=css.color;
+    for(const iconEl of row.querySelectorAll("svg,img")){iconEl.style.width=(px+2)+"px";iconEl.style.height=(px+2)+"px";}
+    tag.shadowRoot.querySelector(".row")?.remove();tag.shadowRoot.append(row);
+    return [tag,row];
+  }
+  function tryReplace(el,t,r,occupied){
+    if(!canReplace(el,t,r))return false;
+    const [tag,row]=replacementTag(t,el,r);
+    let w=tag.offsetWidth,h=tag.offsetHeight;
+    // Prefer showing every selected food. If cramped, use the first selected
+    // food; the hover card shows all equivalents and the unaltered real amount.
+    if(w>r.width||h>r.height){
+      for(const child of [...row.children].slice(1))child.remove();
+      w=tag.offsetWidth;h=tag.offsetHeight;
+    }
+    if(w>r.width||h>r.height){
+      // Tiny real product cards often have a 14–16px text box. Shrink the
+      // compact first-food indicator down to a readable 10px if required.
+      for(let px=parseInt(row.style.fontSize,10)-1;px>=10&&(w>r.width||h>r.height);px--){
+        row.style.fontSize=px+"px";for(const iconEl of row.querySelectorAll("svg,img")){iconEl.style.width=px+"px";iconEl.style.height=px+"px";}
+        w=tag.offsetWidth;h=tag.offsetHeight;
+      }
+    }
+    if(!w||!h||w>r.width||h>r.height)return false;
+    const x=Math.round(r.left),y=Math.round(r.top+(r.height-h)/2),box={left:x,right:x+w,top:y,bottom:y+h};
+    if(occupied.some(b=>intersects(b,box)))return false;
+    move(tag,x,y);setVisible(tag,true);
+    el.setAttribute(MODE_MARK,"1");replacedPrices.add(el);
+    // If a page's own !important styles override ours, do not cover its price.
+    if(getComputedStyle(el).webkitTextFillColor!=="rgba(0, 0, 0, 0)"||getComputedStyle(el).textShadow!=="none"){
+      restorePrice(el,t);return false;
+    }
+    occupied.push(box);
+    return true;
   }
   const intersects=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
   function freeSpace(el,x,y,w,h){
@@ -51,16 +125,19 @@
   }
   function requestLayout(){if(layoutTimer!==null||document.hidden||!active())return;layoutTimer=setTimeout(()=>{layoutTimer=null;requestAnimationFrame(layout);},65);}
   function layout(){
+    restoreAllPrices();
     if(document.hidden||!active())return;
     const occupied=[];
     for(const el of visible){
       const t=tags.get(el);if(!t||!el.isConnected)continue;
       setVisible(t.tag,false);
-      if(t.isOld||el===hoverEl||site.mode==="hover")continue;
+      if(t.isOld||site.mode==="hover")continue;
       const r=priceRect(el);
       if(r.right<0||r.left>innerWidth||r.bottom<0||r.top>innerHeight)continue;
       const hit=document.elementFromPoint(Math.max(1,Math.min(innerWidth-1,(r.left+r.right)/2)),Math.max(1,Math.min(innerHeight-1,(r.top+r.bottom)/2)));
       if(!hit||!(hit===el||el.contains(hit)||hit.contains(el)))continue;
+      if(tryReplace(el,t,r,occupied))continue;
+      if(el===hoverEl)continue;
       const w=t.tag.offsetWidth,h=t.tag.offsetHeight,row=t.tag.shadowRoot.querySelector(".row");if(!w||!h||row.scrollWidth>row.clientWidth+1)continue;
       const candidates=[[r.left,r.bottom+2],[r.right-w,r.bottom+2],[r.right+4,r.top+(r.height-h)/2],[r.left-w-4,r.top+(r.height-h)/2]];
       for(const [x,y] of candidates){
@@ -73,7 +150,7 @@
     if(hoverEl)renderHover(hoverEl);
   }
   const intersection=new IntersectionObserver(entries=>{
-    for(const e of entries){const t=tags.get(e.target);if(!t)continue;if(e.isIntersecting)visible.add(e.target);else{visible.delete(e.target);setVisible(t.tag,false);}}
+    for(const e of entries){const t=tags.get(e.target);if(!t)continue;if(e.isIntersecting)visible.add(e.target);else{visible.delete(e.target);restorePrice(e.target,t);setVisible(t.tag,false);}}
     requestLayout();
   });
   const hideHover=()=>{if(hoverCard)setVisible(hoverCard,false);};
@@ -90,11 +167,12 @@
   function renderHover(el){
     const t=tags.get(el);if(!t||!el.isConnected||!active()||!visible.has(el)){hideHover();return;}
     if(!hoverCard){hoverCard=document.createElement("span");hoverCard.dataset.donerMetreHover="1";hoverCard.style.cssText=hostStyle;hoverCard.attachShadow({mode:"open"});portal.append(hoverCard);}
-    const pair=comparison(el,t), signature=pair.map(x=>x.signature).join("|");
+    const pair=comparison(el,t),isReplaced=replacedPrices.has(el),signature=String(isReplaced)+"|"+pair.map(x=>x.signature).join("|");
     if(hoverCard.dataset.signature!==signature){
       hoverCard.dataset.signature=signature;const sr=hoverCard.shadowRoot;const base=t.tag.shadowRoot.querySelector("style").cloneNode(true);
       const style=document.createElement("style");style.textContent=".panel{display:grid;gap:3px;padding:4px;background:#fffdf8;border:1px solid #d9d6cf;border-radius:5px;box-shadow:0 3px 12px #0003;color:#332b21;font:600 12px system-ui}.line{display:flex;align-items:center;gap:5px}.line .row{padding:0;border:0;font-size:"+(site.size==="large"?17:site.size==="small"?12:14)+"px;flex-wrap:wrap;white-space:normal;overflow:visible}.line{min-width:0}.panel{max-width:min(520px,calc(100vw - 10px))}.line svg{width:"+(site.size==="large"?24:site.size==="small"?17:20)+"px;height:"+(site.size==="large"?24:site.size==="small"?17:20)+"px}.caption{min-width:38px}@media(prefers-color-scheme:dark){.panel{background:#252525;color:#f5f1e7;border-color:#4b4b4b}}";
       const panel=document.createElement("div");panel.className="panel";
+      if(isReplaced){const real=document.createElement("div");real.className="dm-real-price";real.textContent=(settings.lang==="en"?"Original price: ":"Gerçek fiyat: ")+t.hits[0].text;panel.append(real);}
       for(const o of pair){const line=document.createElement("div");line.className="line";
         if(pair.length===2){const label=document.createElement("span");label.className="caption";label.textContent=o.isOld?(settings.lang==="en"?"Before":"Önce"):(settings.lang==="en"?"Now":"Şimdi");line.append(label);}
         line.append(o.tag.shadowRoot.querySelector(".row").cloneNode(true));panel.append(line);}
@@ -111,8 +189,9 @@
     if(el===hoverEl)return;hoverEl=el;hideHover();requestLayout();
   },{passive:true});
   document.addEventListener("pointerout",e=>{if(hoverEl&&(!e.relatedTarget||!(e.relatedTarget instanceof Node)||!hoverEl.contains(e.relatedTarget))){hoverEl=null;hideHover();requestLayout();}},{passive:true});
-  window.addEventListener("scroll",requestLayout,{passive:true,capture:true});
-  window.addEventListener("resize",requestLayout,{passive:true});
+  window.addEventListener("scroll",()=>{restoreAllPrices();requestLayout();},{passive:true,capture:true});
+  window.addEventListener("resize",()=>{restoreAllPrices();requestLayout();},{passive:true});
+  window.addEventListener("pagehide",restoreAllPrices);
   document.addEventListener("load",requestLayout,true);
   function own(n){return n?.nodeType===1?(n.matches(MARK)||!!n.closest(MARK)):!!n?.parentElement?.closest(MARK);}
   function valid(el){
@@ -161,7 +240,8 @@
     const isOld=obsolete(el);
     const signature=String(isOld)+site.size+JSON.stringify(converted.map(({hit,parts})=>[hit.text,hit.currency,parts.map(p=>[p.key,p.display,p.label,p.emoji,p.rev])]));
     const title=hits.some(h=>h.currency!=="TRY")?(settings.rateDate?(settings.lang==="en"?"Reference rate: ":"Yaklaşık kur: ")+settings.rateDate:(settings.lang==="en"?"Estimated initial rate":"Yaklaşık başlangıç kuru")):(settings.lang==="en"?"Döner Meter":"Döner Metre");
-    if(old?.signature===signature&&old.tag.isConnected){old.hits=hits;return;}
+    if(old?.signature===signature&&old.tag.isConnected){old.hits=hits;if(old.modeRevision!==modeRevision){old.modeRevision=modeRevision;requestLayout();}return;}
+    if(old){restorePrice(el,old);old.replacement?.remove();}
     const tag=old?.tag||document.createElement("span");tag.className="doner-metre-tag";tag.dataset.donerMetre="1";tag.dataset.price=hits[0].text;tag.dataset.old=String(isOld);
     if(!old){
       tag.style.cssText=hostStyle;
@@ -188,7 +268,7 @@
     }
     shadow.replaceChildren(css,row);
     if(!tag.isConnected)portal.appendChild(tag);
-    tags.set(el,{tag,hits,signature,isOld});
+    tags.set(el,{tag,hits,signature,isOld,modeRevision});
     if(!old)intersection.observe(el);
     requestLayout();
   }
@@ -266,9 +346,10 @@
   function parentScope(el){return el?.parentElement&&el.parentElement!==document.body?el.parentElement:el;}
   const observer=new MutationObserver(records=>{
     if(!active())return;
-    let touched=false;
+    let touched=false,replacementTouched=false;
     for(const m of records){
-      if(own(m.target))continue;
+      if(own(m.target)||portal.contains(m.target))continue;
+      for(const el of replacedPrices){if(!el.isConnected||el===m.target||el.contains(m.target)||(m.target.nodeType===1&&m.target.contains(el))){restorePrice(el);replacementTouched=true;}}
       if(m.type==="characterData"){
         if(currencyHint.test(m.target.data)||tags.has(m.target.parentElement)||tags.has(m.target.parentElement?.parentElement)||currencyHint.test(m.oldValue||"")){enqueue(parentScope(m.target.parentElement));touched=true;}
       }else if(m.type==="attributes"){
@@ -286,22 +367,24 @@
       }
     }
     if(touched){schedule();requestLayout();}
+    else if(replacementTouched)requestLayout();
   });
   function full(){job=null;dirty.clear();enqueue(document.body);schedule();}
-  document.addEventListener("visibilitychange",()=>{if(!document.hidden){requestLayout();if(needsFull){needsFull=false;full();}else kick();}});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden){restoreAllPrices();return;}requestLayout();if(needsFull){needsFull=false;full();}else kick();});
   api.storage.local.get(defaults,v=>{
     settings=normalize(v);site=siteFor(settings);ready=true;
     if(document.body){observer.observe(document.body,{subtree:true,childList:true,characterData:true,characterDataOldValue:true,attributes:true,attributeOldValue:true,attributeFilter:["hidden","aria-hidden","class","style"]});if(active())full();}
   });
   api.storage.onChanged.addListener((changes,area)=>{
     if(area!=="local")return;
-    const keys=["enabled","mode","lang","selected","chicken","beef","iskender","cag","cagShis","iskenderPortion","chickenGrams","beefGrams","rates","rateDate","customFoods","siteProfiles"];if(!keys.some(k=>k in changes))return;
+    const keys=["enabled","mode","lang","selected","chicken","beef","iskender","cag","cagShis","iskenderPortion","chickenGrams","beefGrams","rates","rateDate","customFoods","siteProfiles","donerMode"];if(!keys.some(k=>k in changes))return;
     const previous=active(),oldRates=settings.rates,previousCount=settings.selected.length,oldSite=site;
+    restoreAllPrices();
     for(const k of keys)if(k in changes)settings[k]=changes[k].newValue??defaults[k];
     settings=normalize(settings);site=siteFor(settings);
     if(!active()){clear();return;}
     if(!previous||(!previousCount&&settings.selected.length)||changes.rates&&Object.keys(settings.rates).some(k=>!(k in oldRates))){full();return;}
-    if(changes.siteProfiles&&site.mode!==oldSite.mode)requestLayout();
-    if(changes.customFoods||site.size!==oldSite.size||changes.rates||changes.rateDate||changes.chicken||changes.beef||changes.iskender||changes.cag||changes.cagShis||changes.iskenderPortion||changes.chickenGrams||changes.beefGrams||changes.selected||changes.lang||changes.mode){paintDirty=true;if(document.hidden)needsFull=true;else schedule();}
+    if(changes.donerMode||changes.siteProfiles)requestLayout();
+    if(changes.customFoods||site.size!==oldSite.size||changes.rates||changes.rateDate||changes.chicken||changes.beef||changes.iskender||changes.cag||changes.cagShis||changes.iskenderPortion||changes.chickenGrams||changes.beefGrams||changes.selected||changes.lang||changes.mode){modeRevision++;paintDirty=true;if(document.hidden)needsFull=true;else schedule();}
   });
 })();

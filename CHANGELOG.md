@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.7.0
+- Döner Basket: multi-item comparison, quantities, TRY total and selected food equivalents.
+- Add selected prices via context menu and from the manual calculator.
+- Optional Döner Mode for safe product price labels; original price display is the default.
+- No new browser permissions.
+
 ## 1.6.0
 - Custom foods with editable labels, unit prices, emoji and locally resized PNG images.
 - Convert selected prices from the browser context menu.

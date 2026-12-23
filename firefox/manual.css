@@ -12,3 +12,5 @@ input,select,button{font:inherit}input,select{background:var(--panel);color:var(
 [hidden]{display:none!important}
 @media(max-width:750px){.top{padding:18px 20px}main{padding:24px 16px}.workspace{grid-template-columns:1fr;gap:14px}.panel{padding:18px;border-radius:15px}}
 @media(max-width:360px){.price-fields{grid-template-columns:1fr}.buttons{flex-direction:column}}
+
+.basket-actions{display:flex;align-items:center;gap:13px;margin-top:15px}.basket-actions button{border-radius:9px;padding:8px 13px;border:1px solid var(--line);background:var(--soft);color:var(--fg);font-size:13px;font-weight:700;cursor:pointer}.basket-actions button:disabled{opacity:.5;cursor:not-allowed}.basket-actions a{font-size:13px;color:var(--primary);font-weight:700;text-decoration:none}.basket-actions a:hover{text-decoration:underline}#basket-status:empty{display:none}

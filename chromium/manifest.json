@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Döner Metre",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "Web fiyatlarını seçtiğin yemeklerin fiyatı cinsinden gösterir. TL ve döviz desteği.",
   "permissions": [
     "storage",
@@ -35,7 +35,8 @@
         "content.js"
       ],
       "css": [
-        "content.css"
+        "content.css",
+        "mode.css"
       ],
       "run_at": "document_idle"
     }

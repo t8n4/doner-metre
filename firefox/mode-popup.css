@@ -1,0 +1,7 @@
+.dm-mode-panel{border:1px solid #e3d7c0;border-radius:7px;background:#fffaf1;margin:0 0 8px;padding:8px 9px}
+.dm-mode-label{display:flex;gap:8px;align-items:center;justify-content:space-between;cursor:pointer}
+.dm-mode-label strong,.dm-mode-label small{display:block}
+.dm-mode-label strong{font-size:12px;color:#805721;margin-bottom:2px}
+.dm-mode-label small{font-size:10px;line-height:1.3;color:#745f47;font-weight:400}
+.dm-mode-label input{margin:0;flex:none;accent-color:#b66c25;width:16px;height:16px}
+@media(prefers-color-scheme:dark){.dm-mode-panel{background:#2a261d;border-color:#4d4330}.dm-mode-label strong{color:#dfb47a}.dm-mode-label small{color:#c5b59a}}

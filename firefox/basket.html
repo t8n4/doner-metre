@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Döner Metre · Döner Sepeti</title>
+<link rel="icon" href="icons/icon32.png">
+<link rel="stylesheet" href="manual.css">
+<link rel="stylesheet" href="basket.css">
+<script src="price.js" defer></script>
+<script src="basket-core.js" defer></script>
+<script src="basket.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="icons/icon48.png" alt=""><div><b>Döner Metre</b><small data-i18n="subbrand">Fiyatı yemeğe çevir.</small></div></div>
+  <div class="top-actions"><a class="text-link" href="manual.html" data-i18n="converter">Dönüştürücü</a><label class="language"><span class="sr-only" data-i18n="language">Dil</span><select id="language"><option value="tr">TR</option><option value="en">EN</option></select></label></div>
+</header>
+<main>
+  <div class="intro"><p class="eyebrow" data-i18n="eyebrow">ALIŞVERİŞ KARŞILAŞTIRICI</p><h1 data-i18n="title">Döner Sepeti</h1><p data-i18n="intro">Farklı ürünlerin toplamının kaç yemek ettiğini tek yerde gör.</p></div>
+  <div class="basket-grid">
+    <section class="panel items-panel" aria-labelledby="items-heading">
+      <div class="list-head"><div><p class="eyebrow" data-i18n="itemsEyebrow">SEPET</p><h2 id="items-heading" data-i18n="itemsTitle">Ürünlerim</h2></div><span id="item-count" class="pill">0</span></div>
+      <form id="item-form">
+        <h3 id="form-heading" data-i18n="formTitle">Yeni ürün ekle</h3>
+        <p id="selection-note" class="selection-note" hidden></p>
+        <label><span data-i18n="product">Ürün adı</span><input id="name" maxlength="100" placeholder="Örn. Kulaklık" data-placeholder="productExample" autocomplete="off"></label>
+        <div class="form-fields">
+          <label><span data-i18n="price">Birim fiyat</span><input id="price" inputmode="decimal" maxlength="32" placeholder="1.500" autocomplete="off" required></label>
+          <label><span data-i18n="currency">Para birimi</span><select id="currency"><option value="TRY">TRY · ₺</option></select></label>
+          <label><span data-i18n="quantity">Adet</span><input type="number" min="1" max="999" step="1" value="1" id="quantity" required></label>
+        </div>
+        <div class="form-buttons"><button id="add" class="primary" type="submit" data-i18n="add">Sepete ekle</button><button id="cancel-edit" class="outline" type="button" data-i18n="cancel" hidden>Vazgeç</button></div>
+        <p id="form-status" class="hint" role="status" aria-live="polite"></p>
+      </form>
+      <div id="items" class="items" aria-live="polite"></div>
+      <div id="empty" class="empty"><span aria-hidden="true">🛒</span><b data-i18n="emptyTitle">Sepetin henüz boş.</b><p data-i18n="emptyText">Yukarıdaki formdan veya sağ tık menüsünden bir ürün ekle.</p></div>
+      <button id="clear" class="danger clear-button" type="button" data-i18n="clear" disabled>Sepeti temizle</button>
+    </section>
+    <aside class="panel total-panel" aria-labelledby="total-heading">
+      <div class="list-head"><div><p class="eyebrow" data-i18n="totalEyebrow">TOPLAM</p><h2 id="total-heading" data-i18n="totalTitle">Sepet karşılığı</h2></div><span class="summary-icon" aria-hidden="true">🌯</span></div>
+      <div class="total-hero"><span id="total-label" data-i18n="total">Toplam (TL)</span><strong id="total">₺0</strong><small id="units"></small></div>
+      <p id="rate-warning" class="selection-note" role="status" hidden></p>
+      <div id="currency-breakdown" class="currency-breakdown"></div>
+      <h3 class="equiv-heading" data-i18n="equivHeading">Yemek eşdeğerleri</h3>
+      <div id="equivalents" class="results"></div>
+      <p id="no-equivalents" class="hint"></p>
+      <p class="hint summary-hint" data-i18n="rateHint">Güncel kur ve yemek fiyatları eklenti ayarlarından alınır. Hesaplamalar yaklaşıktır.</p>
+    </aside>
+  </div>
+  <footer data-i18n="footer">Sepet verileri yalnızca tarayıcında saklanır.</footer>
+</main>
+</body>
+</html>

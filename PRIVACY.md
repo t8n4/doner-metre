@@ -1,5 +1,5 @@
 DÖNER METRE — PRIVACY POLICY / GİZLİLİK POLİTİKASI
-Version 1.6.0
+Version 1.7.0
 
 Döner Metre converts displayed prices into user-configured food equivalents. It processes visible monetary text locally in the browser. It does not transmit website addresses, page contents, detected prices, browsing history, or food preferences to the developer or third parties. It has no account, analytics, advertisements, tracking scripts, or developer-operated data server.
 
@@ -14,3 +14,7 @@ Yemek fiyatları, tercihler, kur önbelleği ve kaynak durumu tarayıcıda sakla
 Custom food labels, prices, emoji, resized images and per-site preferences (hostnames only) are saved locally. The selected price text used by the right-click command is passed to the internal calculator and is not sent over the network; the fragment is cleared when read. Share cards are generated on the device, and downloading or copying a card is user-initiated. No social-network integration or remote upload is used. The user can remove custom foods and reset individual site profiles.
 
 Özel yemek adları, fiyatlar, emojiler, küçültülmüş görseller ve site ayarları (yalnızca alan adı) cihazda saklanır. Sağ tıkla seçilen fiyat metni yalnızca eklentinin hesaplayıcısına iletilir; ağ üzerinden gönderilmez. Paylaşım kartları cihazda üretilir, indirme veya panoya kopyalama kullanıcı tarafından başlatılır. Sosyal ağlara otomatik gönderim veya uzak sunucuya yükleme yoktur. Özel yemekler silinebilir, site ayarları sıfırlanabilir.
+
+The basket stores only items you explicitly add (name, entered amount, currency and quantity), on your device. It does not interact with a retailer’s cart, make purchases, or transmit product or basket details. Optional Döner mode is a display preference stored locally and does not change real prices.
+
+Döner Sepeti yalnızca açıkça eklediğiniz ürünleri (isim, tutar, para birimi ve adet) cihazınızda saklar. Mağazanın gerçek alışveriş sepetiyle etkileşime girmez, alışveriş yapmaz ve sepet bilgilerini göndermez. İsteğe bağlı Döner Modu yerel bir görünüm ayarıdır, gerçek fiyatları değiştirmez.

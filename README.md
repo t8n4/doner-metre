@@ -2,16 +2,16 @@
 
 <img src="assets/banner.png" width="100%" alt="Döner Metre — Fiyatları yemeğe çevir" />
 
-[![Sürüm](https://img.shields.io/badge/sürüm-1.6.0-51754b?style=for-the-badge)](https://github.com/t8n4/doner-metre/releases/latest)
+[![Sürüm](https://img.shields.io/badge/sürüm-1.7.0-51754b?style=for-the-badge)](https://github.com/t8n4/doner-metre/releases/latest)
 [![Tarayıcı](https://img.shields.io/badge/Manifest-V3-444?style=for-the-badge)](#-kurulum)
 [![Dil](https://img.shields.io/badge/dil-TR%20%2F%20EN-ba8d54?style=for-the-badge)](#english)
-[![İndir](https://img.shields.io/badge/İNDİR-ZIP-268450?style=for-the-badge&logo=github)](https://github.com/t8n4/doner-metre/releases/latest/download/DonerMetre-v1.6.0.zip)
+[![İndir](https://img.shields.io/badge/İNDİR-ZIP-268450?style=for-the-badge&logo=github)](https://github.com/t8n4/doner-metre/releases/latest/download/DonerMetre-v1.7.0.zip)
 
 **Bir oyun, bir kulaklık, hatta bir koltuk... Kaç döner eder?**
 
 İnternetteki fiyatları sevdiğin yemeklerin karşılığına çeviren ücretsiz tarayıcı eklentisi.
 
-[📦 İndir](https://github.com/t8n4/doner-metre/releases/latest/download/DonerMetre-v1.6.0.zip) · [Kurulum](#-kurulum) · [Özellikler](#-özellikler) · [English](#english)
+[📦 İndir](https://github.com/t8n4/doner-metre/releases/latest/download/DonerMetre-v1.7.0.zip) · [Kurulum](#-kurulum) · [Özellikler](#-özellikler) · [English](#english)
 
 </div>
 
@@ -33,6 +33,24 @@ Bir web sayfasındaki TL veya desteklenen döviz fiyatını seçtiğin yemekleri
 | Cağ kebabı | 1–15 şiş |
 
 Dört hazır yemeğin tamamını ve en fazla 12 özel yemeği aynı anda seçebilirsin.
+
+## 🆕 1.7.0 — Döner Sepeti ve Döner Modu
+
+| Özellik | Nasıl kullanılır? |
+| :--- | :--- |
+| 🧺 **Döner Sepeti** | Eklenti menüsünden Sepet bağlantısını aç. Farklı ürünlerin birim fiyatını, para birimini ve adedini gir; toplam TL ve yemek karşılıklarını gör. |
+| 🖱️ **Hızlı sepete ekleme** | Bir fiyat metnini seçip sağ tıkla ve **Seçili fiyatı Döner Sepetine ekle** komutunu kullan. Manuel hesaplayıcıdan da sepete ekleyebilirsin. |
+| 🌯 **Döner Modu** | Eklenti panelinden isteğe bağlı olarak aç. Güvenli şekilde değiştirilebilen fiyatlar yemek karşılığıyla görünür. Varsayılan kapalıdır; ödeme, sepet ve bakiye alanları korunur. |
+
+<img src="assets/basket.png" width="100%" alt="Çoklu para birimindeki ürünlerin toplam yemek karşılığı" />
+
+<details>
+<summary><b>Döner Modu: önce ve sonra</b></summary>
+<br />
+<img src="assets/doner-mode.png" width="100%" alt="Varsayılan fiyat görünümü ve isteğe bağlı Döner Modu" />
+</details>
+
+> Döner Sepeti yalnızca karşılaştırma listesi; bir mağazaya sipariş iletmez. Döner Modu da mağazanın gerçek fiyatını değiştirmez. Gerçek tutar güvende kalır; fiyatın üzerine gelerek görebilirsin. Dar veya uygun olmayan alanlarda ve yalnızca üzerine gelme modundaki sitelerde orijinal fiyat korunur.
 
 ## 🆕 1.6.0 ile neler yeni?
 
@@ -111,7 +129,7 @@ Türkçe ve İngilizce arayüz, farklı para birimlerinin desteği.
 
 ### Chromium tabanlı tarayıcılar
 
-1. **[En güncel ZIP dosyasını indir](https://github.com/t8n4/doner-metre/releases/latest/download/DonerMetre-v1.6.0.zip)** ve arşivi bir klasöre çıkart.
+1. **[En güncel ZIP dosyasını indir](https://github.com/t8n4/doner-metre/releases/latest/download/DonerMetre-v1.7.0.zip)** ve arşivi bir klasöre çıkart.
 2. Tarayıcında uzantılar sayfasını aç:
 
    | Tarayıcı | Adres |
@@ -156,6 +174,7 @@ firefox/         Firefox varyantı
 tests/           Hesaplama testleri
 assets/          README görselleri
 downloads/       Kurulum arşivi
+scripts/         Sürüm arşivi oluşturucu
 ```
 
 Node.js ile hesaplama testlerini çalıştırabilirsin. Bağımlılık kurulumu gerekmiyor:
@@ -167,7 +186,10 @@ node tests/test-portions.cjs
 node tests/test-custom.cjs
 node tests/test-site.cjs
 node tests/test-actions.cjs
+node tests/test-basket.cjs
 ```
+
+Kurulum ZIP dosyasını kaynak koddan oluşturmak için (Python 3): `python scripts/package.py`.
 
 Farklı siteler farklı biçimlerde fiyat gösterir. Eklenti görsel içindeki fiyatları, tarayıcının dahili sayfalarını veya bazı özel dinamik bileşenleri okuyamayabilir. Bir hata görürsen [Issues](https://github.com/t8n4/doner-metre/issues) bölümünde site adresi, tarayıcı sürümü ve mümkünse ekran görüntüsüyle bildirebilirsin.
 
@@ -186,12 +208,14 @@ Sayfa içeriği tarayıcıda işlenir. Tercihler ve kur önbelleği yerel olarak
 - Right-click selected prices to open the calculator.
 - Per-site enable/disable, hover/auto mode, and badge size.
 - Generate a shareable local PNG card or copy the image.
+- Basket: total selected items across currencies, stored locally.
+- Optional Döner mode: replaces displayable safe price labels with food equivalents; default remains original prices plus conversion.
 - Automatic or manual exchange rates with three public data sources.
 - Live settings updates, Turkish and English interface.
 - Price overlay designed not to alter the website layout; hover when space is tight.
 - No account, ads or analytics; page contents are processed locally.
 
-**Install:** [download the ZIP](https://github.com/t8n4/doner-metre/releases/latest/download/DonerMetre-v1.6.0.zip), extract it, open your browser's extensions page, enable Developer mode and load the **Chromium** folder. For Firefox, use the temporary add-on instructions above; the build is unsigned.
+**Install:** [download the ZIP](https://github.com/t8n4/doner-metre/releases/latest/download/DonerMetre-v1.7.0.zip), extract it, open your browser's extensions page, enable Developer mode and load the **Chromium** folder. For Firefox, use the temporary add-on instructions above; the build is unsigned.
 
 Tested on Brave; the Chromium variant is designed for compatible Chromium-based browsers. Conversion results are estimates.
 
@@ -199,6 +223,6 @@ Tested on Brave; the Chromium variant is designed for compatible Chromium-based 
 
 **Fiyatları dönere çevirenlere afiyet olsun! 🌯**
 
-[⬇️ Download](https://github.com/t8n4/doner-metre/releases/latest/download/DonerMetre-v1.6.0.zip) · [🐛 Report a bug](https://github.com/t8n4/doner-metre/issues) · [📋 Changelog](CHANGELOG.md)
+[⬇️ Download](https://github.com/t8n4/doner-metre/releases/latest/download/DonerMetre-v1.7.0.zip) · [🐛 Report a bug](https://github.com/t8n4/doner-metre/issues) · [📋 Changelog](CHANGELOG.md)
 
 </div>
