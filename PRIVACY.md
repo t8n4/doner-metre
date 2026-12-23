@@ -1,0 +1,12 @@
+DÖNER METRE — PRIVACY POLICY / GİZLİLİK POLİTİKASI
+Version 1.5.1
+
+Döner Metre converts displayed prices into user-configured food equivalents. It processes visible monetary text locally in the browser. It does not transmit website addresses, page contents, detected prices, browsing history, or food preferences to the developer or third parties. It has no account, analytics, advertisements, tracking scripts, or developer-operated data server.
+
+Food prices, preferences, exchange-rate cache and source status are saved in local extension storage. Users can change or disable the extension and remove its local data by uninstalling it.
+
+For optional exchange rate updates, the extension makes HTTPS requests to fixed public exchange-rate endpoints from Frankfurter, FloatRates, and jsDelivr (hosting currency-api data). Those providers naturally receive standard connection information, such as an IP address and request metadata. Requests contain no website content or food settings and omit credentials. Automatic updates can be disabled; rates can be entered manually. Exchange rates are informational estimates.
+
+Döner Metre web sayfalarında görünen fiyatları kullanıcı tarafından belirlenen yemek eşdeğerlerine dönüştürür. Fiyat metinleri yerel olarak işlenir; ziyaret edilen adresler, sayfa içerikleri, tespit edilen fiyatlar, gezinme geçmişi ve yemek tercihleri geliştiriciye veya üçüncü taraflara gönderilmez. Hesap, analitik, reklam ve takip sistemi yoktur.
+
+Yemek fiyatları, tercihler, kur önbelleği ve kaynak durumu tarayıcıda saklanır. Kur güncellemeleri için Frankfurter, FloatRates ve jsDelivr üzerindeki sabit para birimi hizmetlerine HTTPS istekleri yapılır. Bunlar IP adresi gibi olağan bağlantı bilgilerini görür; isteklerde web sayfası verileri, yemek ayarları veya oturum bilgileri gönderilmez. Otomatik kur güncellemesi kapatılabilir ve kurlar elle girilebilir. Eklenti kaldırıldığında yerel veriler silinir. Kurlar yaklaşık bilgi amaçlıdır.
