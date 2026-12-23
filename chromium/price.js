@@ -2,7 +2,7 @@
   "use strict";
   const defaultRates = {TRY:1,USD:51.417,EUR:55.051,GBP:65.776};
   const foods=[{key:"chicken",label:"Tavuk döner",en:"Chicken döner",portion:"100 g fiyatı",portionEn:"Price per 100 g"},{key:"beef",label:"Et döner",en:"Beef döner",portion:"100 g fiyatı",portionEn:"Price per 100 g"},{key:"iskender",label:"İskender",en:"İskender kebab",portion:"1 porsiyon fiyatı",portionEn:"Price per serving"},{key:"cag",label:"Cağ kebabı",en:"Cağ kebab",portion:"1 şiş fiyatı",portionEn:"Price per skewer"}];
-  const defaults = { enabled:true, mode:"both", lang:"tr", selected:null, chicken:200, beef:350, iskender:650, cag:310, cagShis:2, iskenderPortion:1, chickenGrams:100, beefGrams:100, rates:defaultRates, rateDate:"", autoRates:true, customFoods:[], siteProfiles:{}, donerMode:false };
+  const defaults = { enabled:true, mode:"both", lang:"tr", selected:null, chicken:200, beef:350, iskender:650, cag:310, cagShis:2, iskenderPortion:1, chickenGrams:100, beefGrams:100, rates:defaultRates, rateDate:"", autoRates:true, customFoods:[], siteProfiles:{}, donerMode:false, displayMode:null };
   const amount = "(?:\\d{1,3}(?:[.\\u00a0\\u202f ]\\d{3})+(?:,\\d{1,2})?|\\d{1,3}(?:,\\d{3})+(?:\\.\\d{1,2})?|\\d+(?:[,.]\\d{1,2})?)";
   const codes = "TRY|TL|USD|EUR|GBP|CAD|AUD|NZD|CHF|JPY|CNY|HKD|SGD|SEK|NOK|DKK|PLN|RUB|INR|KRW|BRL|MXN|SAR|AED|ZAR|HUF|CZK|RON|BGN|IDR|THB|MYR|PHP|VND|TWD|ILS|EGP|UAH|ARS|CLP|COP|PEN|KZT|PKR";
   const symbols = "US\\$|CA\\$|C\\$|AU\\$|A\\$|NZ\\$|HK\\$|S\\$|R\\$|₺|\\$|€|£|¥|₹|₽|₩|₪";

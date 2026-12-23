@@ -1,7 +1,12 @@
-.dm-mode-panel{border:1px solid #e3d7c0;border-radius:7px;background:#fffaf1;margin:0 0 8px;padding:8px 9px}
-.dm-mode-label{display:flex;gap:8px;align-items:center;justify-content:space-between;cursor:pointer}
-.dm-mode-label strong,.dm-mode-label small{display:block}
-.dm-mode-label strong{font-size:12px;color:#805721;margin-bottom:2px}
-.dm-mode-label small{font-size:10px;line-height:1.3;color:#745f47;font-weight:400}
-.dm-mode-label input{margin:0;flex:none;accent-color:#b66c25;width:16px;height:16px}
-@media(prefers-color-scheme:dark){.dm-mode-panel{background:#2a261d;border-color:#4d4330}.dm-mode-label strong{color:#dfb47a}.dm-mode-label small{color:#c5b59a}}
+.dm-mode-panel{border:1px solid #e3d7c0;border-radius:7px;background:#fffaf1;margin:0 0 8px;padding:7px 9px}
+.dm-mode-group{padding:0;margin:0!important;min-width:0}
+.dm-mode-group legend{font-size:12px;color:#805721;margin:0 0 5px;font-weight:700}
+.dm-mode-options{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:3px;padding:2px;border:1px solid #e4d7bf;border-radius:6px;background:#f8f1e5}
+.dm-mode-options label{position:relative;display:flex;cursor:pointer;min-width:0}
+.dm-mode-options input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.dm-mode-options span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:30px;padding:4px 2px;font:600 10px/1.25 system-ui;color:#795f40;border:1px solid transparent;border-radius:4px;width:100%;pointer-events:none}
+.dm-mode-options input:checked+span{background:#a26b28;color:white;border-color:#a26b28;box-shadow:0 1px 3px #8a61294a}
+.dm-mode-options input:focus-visible+span{outline:2px solid #b66c25;outline-offset:2px}
+.dm-mode-options input:disabled+span{opacity:.6}
+.dm-mode-description{font-size:10px;line-height:1.3;color:#745f47;margin:6px 0 0}
+@media(prefers-color-scheme:dark){.dm-mode-panel{background:#2a261d;border-color:#4d4330}.dm-mode-group legend{color:#dfb47a}.dm-mode-description{color:#c5b59a}.dm-mode-options{background:#302a21;border-color:#514431}.dm-mode-options span{color:#c5b59a}.dm-mode-options input:checked+span{background:#b77c36;color:white;border-color:#b77c36}}

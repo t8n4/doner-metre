@@ -58,7 +58,17 @@
     return next;
   }
 
-  const methods={DEFAULT,host,profile,update};
+  function globalMode(settings){
+    const requested=settings?.displayMode;
+    return ["under","hover","replace"].includes(requested)?requested:settings?.donerMode===true?"replace":"under";
+  }
+  // The existing per-site auto profile means follow the global choice.
+  // Explicit per-site hover-only is a protective override.
+  function displayMode(settings,site){
+    return site?.mode==="hover"?"hover":globalMode(settings);
+  }
+
+  const methods={DEFAULT,host,profile,update,globalMode,displayMode};
   root.DonerSites=methods;
   if(typeof module!=="undefined"&&module.exports)module.exports=methods;
 })(globalThis);

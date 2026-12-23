@@ -19,5 +19,12 @@ assert.deepEqual(d.profile(p,"example.com"),d.DEFAULT);
 assert.deepEqual(d.update(p,"foo.com",d.DEFAULT),{});
 assert.deepEqual(d.profile(JSON.parse('{"__proto__":{"enabled":false}}'), "__proto__"),d.DEFAULT);
 assert.deepEqual(d.profile({ "foo.com": {enabled:"false",mode:"evil",size:999}},"foo.com"),d.DEFAULT);
-console.log("16 site-profile helper assertions passed");
+assert.equal(d.globalMode({}),"under");
+assert.equal(d.globalMode({donerMode:true}),"replace");
+assert.equal(d.globalMode({displayMode:"hover",donerMode:true}),"hover");
+assert.equal(d.globalMode({displayMode:"invalid",donerMode:true}),"replace");
+assert.equal(d.displayMode({displayMode:"replace"},{mode:"hover"}),"hover");
+assert.equal(d.displayMode({displayMode:"hover"},{mode:"auto"}),"hover");
+assert.equal(d.displayMode({displayMode:"under"},{mode:"auto"}),"under");
+console.log("23 site-profile and display-mode helper assertions passed");
 

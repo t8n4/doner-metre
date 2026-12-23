@@ -1,19 +1,21 @@
 <div align="center">
 
+**🇹🇷 Türkçe** · [🇬🇧 English](README.en.md)
+
 <img src="assets/banner.png" width="100%" alt="Döner Metre — Fiyatları yemeğe çevir" />
 
 [![Sürüm](https://img.shields.io/github/v/release/t8n4/doner-metre?style=for-the-badge&color=51754b&label=s%C3%BCr%C3%BCm)](https://github.com/t8n4/doner-metre/releases/latest)
 [![Tarayıcı](https://img.shields.io/badge/Manifest-V3-444?style=for-the-badge)](#kurulum)
-[![Dil](https://img.shields.io/badge/Dil-TR%20%2F%20EN-ba8d54?style=for-the-badge)](#english)
-[![İndir](https://img.shields.io/badge/ZIP-%C4%B0ndir-268450?style=for-the-badge&logo=github)](https://github.com/t8n4/doner-metre/releases/download/v1.7.0/DonerMetre-v1.7.0.zip)
+[![Dil](https://img.shields.io/badge/Dil-TR%20%2F%20EN-ba8d54?style=for-the-badge)](README.en.md)
+[![İndir](https://img.shields.io/badge/ZIP-%C4%B0ndir-268450?style=for-the-badge&logo=github)](https://github.com/t8n4/doner-metre/releases/download/v1.7.1/DonerMetre-v1.7.1.zip)
 
 **Bir oyun, bir kulaklık, hatta bir koltuk... Kaç döner eder?**
 
 İnternetteki fiyatları sevdiğin yemeklerin karşılığına çeviren ücretsiz, reklamsız ve hafif tarayıcı eklentisi.
 
-<sub>Türkçe ve İngilizce · Yerel hesaplama · İsteğe bağlı yemek modu</sub>
+<sub>Türkçe ve İngilizce · Yerel hesaplama · Üç görünüm modu</sub>
 
-[📦 İndir](https://github.com/t8n4/doner-metre/releases/download/v1.7.0/DonerMetre-v1.7.0.zip) · [Kurulum](#kurulum) · [Özellikler](#ozellikler) · [English](#english)
+[📦 İndir](https://github.com/t8n4/doner-metre/releases/download/v1.7.1/DonerMetre-v1.7.1.zip) · [Kurulum](#kurulum) · [Özellikler](#ozellikler) · [English](README.en.md)
 
 </div>
 
@@ -24,7 +26,7 @@
 
 ## İçindekiler
 
-[Proje hakkında](#proje-hakkında) · [Özellikler](#ozellikler) · [Kurulum](#kurulum) · [Sorun giderme](#sorun-giderme) · [Hesaplama](#hesaplama) · [Geliştirme](#gelistirme) · [Gizlilik](#gizlilik) · [English](#english)
+[Proje hakkında](#proje-hakkında) · [Özellikler](#ozellikler) · [Kurulum](#kurulum) · [Sorun giderme](#sorun-giderme) · [Hesaplama](#hesaplama) · [Geliştirme](#gelistirme) · [Gizlilik](#gizlilik) · [Katkıda bulunanlar](#contributors) · [English](README.en.md)
 
 ## Proje hakkında
 
@@ -49,13 +51,27 @@ Bir web sayfasındaki TL veya desteklenen döviz fiyatını seçtiğin yemekleri
 
 Dört hazır yemeğin tamamını ve en fazla 12 özel yemeği aynı anda seçebilirsin.
 
-## 🆕 1.7.0 — Döner Sepeti ve Döner Modu
+## 🆕 1.7.1 — Yeni hesaplayıcı ve üç görünüm modu
+
+Hesapla/Kart sayfası yeniden tasarlandı; manuel hesaplama, PNG paylaşım kartı ve sepete aktarma aynı yerden kullanılabiliyor.
+
+| Görünüm | Ne gösterir? |
+| :--- | :--- |
+| **Normal** (varsayılan) | Orijinal fiyat kalır, uygun alanda yemek karşılığı hemen altında görünür. |
+| **Üzerine gelince** | Orijinal fiyat kalır; yemek karşılığı yalnızca fiyatın üzerine gelindiğinde açılır. |
+| **Döner Modu** | Güvenli ve yeterince geniş fiyat etiketlerinde orijinal fiyat yerine yemek karşılığını gösterir. Gerçek tutarı üzerine gelerek görebilirsin. |
+
+<div align="center"><img src="assets/display-modes.png" width="360" alt="Normal, Üzerine gelince ve Döner Modu seçenekleri" /></div>
+
+Görünüm değişiklikleri açık sayfalarda anlık uygulanır. Sığmayan alanlarda, ödeme ve bakiye gibi hassas bölümlerde orijinal fiyatı korumaya öncelik verilir.
+
+## 1.7.0 — Döner Sepeti ve Döner Modu
 
 | Özellik | Nasıl kullanılır? |
 | :--- | :--- |
 | 🧺 **Döner Sepeti** | Eklenti menüsünden Sepet bağlantısını aç. Farklı ürünlerin birim fiyatını, para birimini ve adedini gir; toplam TL ve yemek karşılıklarını gör. |
 | 🖱️ **Hızlı sepete ekleme** | Bir fiyat metnini seçip sağ tıkla ve **Seçili fiyatı Döner Sepetine ekle** komutunu kullan. Manuel hesaplayıcıdan da sepete ekleyebilirsin. |
-| 🌯 **Döner Modu** | Eklenti panelinden isteğe bağlı olarak aç. Güvenli şekilde değiştirilebilen fiyatlar yemek karşılığıyla görünür. Varsayılan kapalıdır; ödeme, sepet ve bakiye alanları korunur. |
+| 🌯 **Döner Modu** | Görünüm seçeneklerinden Döner Modu’nu seç. Güvenli şekilde değiştirilebilen fiyatlar yemek karşılığıyla görünür; ödeme, sepet ve bakiye alanları korunur. |
 
 <img src="assets/basket.png" width="100%" alt="Çoklu para birimindeki ürünlerin toplam yemek karşılığı" />
 
@@ -73,7 +89,7 @@ Dört hazır yemeğin tamamını ve en fazla 12 özel yemeği aynı anda seçebi
 | :--- | :--- |
 | 🍕 **Özel yemek** | Eklenti panelinden **Özel yemek** düğmesine bas; isim, TL fiyatı, emoji ya da kendi görselini ekle. |
 | 🖱️ **Sağ tık dönüşümü** | Sayfadaki fiyatı veya sayı metnini seç, sağ tıkla ve **Seçili fiyatı Döner Metre ile dönüştür** komutunu seç. |
-| 🎛️ **Siteye özel ayarlar** | Her sitede **Bu siteye özel** menüsünden aç/kapat, otomatik/üzerine gel gösterimini ve boyutu belirle. |
+| 🎛️ **Siteye özel ayarlar** | Her sitede **Bu siteye özel** menüsünden aç/kapat, genel görünümü takip et veya üzerine gelme modunu seç, boyutu belirle. |
 | 🖼️ **Paylaşım kartı** | Hesaplayıcıya fiyatı ve isteğe bağlı ürün adını yaz; PNG indir veya görseli panoya kopyala. |
 
 <img src="assets/manual.png" width="100%" alt="Manuel hesaplama ve paylaşım kartı" />
@@ -157,7 +173,7 @@ Türkçe ve İngilizce arayüz, farklı para birimlerinin desteği.
 <div align="center">
 
 [![Güncel sürüm](https://img.shields.io/badge/GitHub-Releases-238636?style=for-the-badge&logo=github)](https://github.com/t8n4/doner-metre/releases/latest)
-[![v1.7.0 ZIP](https://img.shields.io/badge/v1.7.0-ZIP_Dosyası-BA8D54?style=for-the-badge)](https://github.com/t8n4/doner-metre/releases/download/v1.7.0/DonerMetre-v1.7.0.zip)
+[![v1.7.1 ZIP](https://img.shields.io/badge/v1.7.1-ZIP_Dosyası-BA8D54?style=for-the-badge)](https://github.com/t8n4/doner-metre/releases/download/v1.7.1/DonerMetre-v1.7.1.zip)
 
 <img src="assets/install-guide.svg" width="100%" alt="Kurulum sırası: ZIP indir, dosyaları ayıkla, geliştirici modunu aç ve Chromium klasörünü yükle" />
 
@@ -168,12 +184,12 @@ Türkçe ve İngilizce arayüz, farklı para birimlerinin desteği.
 
 ### 1. ZIP dosyasını indir ve çıkart
 
-1. [Releases](https://github.com/t8n4/doner-metre/releases/latest) sayfasını aç, **Assets** bölümündeki `DonerMetre-v1.7.0.zip` dosyasını indir. GitHub'ın otomatik oluşturduğu `Source code (zip)` dosyası yerine bu kurulum paketini seç.
+1. [Releases](https://github.com/t8n4/doner-metre/releases/latest) sayfasını aç, **Assets** bölümündeki `DonerMetre-v1.7.1.zip` dosyasını indir. GitHub'ın otomatik oluşturduğu `Source code (zip)` dosyası yerine bu kurulum paketini seç.
 2. Windows'ta İndirilenler klasörüne git. ZIP dosyasına sağ tıkla → **Tümünü ayıkla… / Extract All…** → **Ayıkla**. macOS'ta arşivi çift tıklayarak açabilirsin.
 3. Eklentinin dosyalarını sürekli tutabileceğin bir konuma (ör. Belgeler → DonerMetre) çıkart. Ayıklanan klasörün yapısı şu şekildedir:
 
 ```text
-DonerMetre-v1.7.0/
+DonerMetre-v1.7.1/
 ├── Chromium/           ← Chrome, Brave, Edge, Opera, Vivaldi
 │   ├── manifest.json   ← Doğru klasörün içinde olmalı
 │   ├── popup.html
@@ -219,8 +235,9 @@ Firefox'un standart sürümünde kalıcı kurulum için Mozilla imzası gerekir.
 | Yapmak istediğin | Ne yapmalısın? |
 | :--- | :--- |
 | Fiyatları yemek karşılığıyla görmek | Eklentiyi aç, yemekleri işaretle ve yerel fiyatları gir. |
-| Normal fiyatı korumak | Varsayılan ayar böyle; Döner Modu kapalı kalsın. |
-| Fiyat yerine yemek karşılığını görmek | İsteğe bağlı **Döner Modu**'nu aç. |
+| Normal fiyatı korumak | Varsayılan **Normal** görünümünü seç; karşılık fiyatın altında gösterilir. |
+| Sadece üzerine gelince görmek | **Üzerine gelince** görünümünü seç. |
+| Fiyat yerine yemek karşılığını görmek | **Döner Modu** görünümünü seç. |
 | Bir fiyat algılanmıyorsa | Metni seçip sağ tıkla → Döner Metre ile dönüştür. |
 | Birden fazla ürünü karşılaştırmak | Döner Sepeti'ni aç ya da seçili fiyatı sağ tıkla sepete aktar. |
 
@@ -242,7 +259,7 @@ Firefox için yeni arşivdeki manifest ile geçici eklentiyi tekrar yükle.
 | `Could not unzip extension for install` | ZIP'i tarayıcıya bırakma. Sağ tıklayıp ayıkla, sonra **Load unpacked** üzerinden `Chromium` klasörünü seç. |
 | `Manifest file is missing or unreadable` | Bir üst klasör seçilmiş olabilir. Seçtiğin klasörün doğrudan içinde `manifest.json` olmalı. |
 | Eklenti görünmüyor | Uzantılar sayfasında etkin olduğunu kontrol et ve yapboz menüsünden sabitle. |
-| Fiyatların altında karşılık görünmüyor | Sayfayı yenile; eklentinin ve site erişiminin açık, en az bir yemeğin seçili olduğunu kontrol et. Dar alanlarda fiyatın üzerine gel. |
+| Fiyatların altında karşılık görünmüyor | Sayfayı yenile; eklentinin ve site erişiminin açık, en az bir yemeğin seçili olduğunu kontrol et. Görünümün Normal olduğundan emin ol. Dar alanlarda fiyatın üzerine gel. |
 | Fiyat yanlış algılandı | Sitenin kullandığı fiyat biçimi farklı olabilir. Fiyatı seçip sağ tık menüsünü veya manuel hesaplayıcıyı kullan. |
 | Döviz dönüşümü güncellenmiyor | Kur ayarından otomatik yenilemeyi kontrol et; manuel yenilemeyi veya elle kur girmeyi dene. |
 | Firefox'u kapatınca eklenti kayboldu | Bu, imzasız geçici kurulumun beklenen davranışıdır. Firefox adımlarını tekrarla. |
@@ -297,47 +314,23 @@ Farklı siteler farklı biçimlerde fiyat gösterir. Eklenti görsel içindeki f
 
 Sayfa içeriği tarayıcıda işlenir. Tercihler ve kur önbelleği yerel olarak saklanır. Kur sorguları yalnızca sabit, herkese açık veri uç noktalarına yapılır. Ayrıntılar: [Gizlilik politikası](PRIVACY.md).
 
+
+## Contributors / Katkıda bulunanlar
+<a name="contributors"></a>
+
+| Katkıda bulunan | Katkı |
+| :--- | :--- |
+| [t8n4](https://github.com/t8n4) | Proje fikri, ürün yönetimi, tasarım kararları ve kullanıcı geri bildirimleri. |
+| [ChatGPT](https://chatgpt.com/) | Yapay zekâ destekli geliştirme, arayüz tasarımı, testler ve dokümantasyon. |
+
+Bu projeyi geliştirirken ChatGPT'den kodlama, tasarım, test ve dokümantasyon konusunda yardım aldım.
+
 ---
-
-## English
-
-**Döner Metre** is a free browser extension that compares online prices with the cost of chicken döner, beef döner, İskender or cağ kebab.
-
-- Customize local food prices, weights, portions and skewer counts.
-- Select all four built-in dishes and add up to 12 custom foods with an emoji or a local image.
-- Right-click selected prices to open the calculator.
-- Per-site enable/disable, hover/auto mode, and badge size.
-- Generate a shareable local PNG card or copy the image.
-- Basket: total selected items across currencies, stored locally.
-- Optional Döner mode: replaces displayable safe price labels with food equivalents; default remains original prices plus conversion.
-- Automatic or manual exchange rates with three public data sources.
-- Live settings updates, Turkish and English interface.
-- Price overlay designed not to alter the website layout; hover when space is tight.
-- No account, ads or analytics; page contents are processed locally.
-
-### Installation (English)
-
-> [!IMPORTANT]
-> Do not drag the ZIP file into your browser. Extract it first. This is an unpacked developer build, not a browser-store package.
-
-1. Go to [Releases](https://github.com/t8n4/doner-metre/releases/latest) and download the `DonerMetre-v1.7.0.zip` asset (not GitHub's automatically generated source archive).
-2. Extract the ZIP to a permanent folder. It contains `Chromium/` and `Firefox/`, each with a `manifest.json`.
-3. In Chrome, Brave or Edge, open `chrome://extensions`, `brave://extensions` or `edge://extensions`. Opera and Vivaldi have their own extensions pages listed above.
-4. Enable **Developer mode**, select **Load unpacked**, then choose the extracted **Chromium folder itself**. Do not select the ZIP or its parent folder.
-5. Pin Döner Metre, customize food prices and refresh any open store pages.
-
-Firefox: open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, then select the extracted `Firefox/manifest.json`. The unsigned extension is removed when Firefox restarts.
-
-**Updating:** Download and extract the new asset to a separate folder; copy the updated Chromium files into your existing installed folder, then click **Reload** in the extensions manager and refresh active pages. Keep the existing folder location to preserve the extension ID and local settings.
-
-If the browser reports that it could not unzip the extension or cannot find its manifest, check again that you extracted the archive and selected the folder directly containing `manifest.json`.
-
-Tested on Brave; the Chromium variant is designed for compatible Chromium-based browsers. Conversion results are estimates.
 
 <div align="center">
 
 **Fiyatları dönere çevirenlere afiyet olsun! 🌯**
 
-[⬇️ Download](https://github.com/t8n4/doner-metre/releases/download/v1.7.0/DonerMetre-v1.7.0.zip) · [🐛 Report a bug](https://github.com/t8n4/doner-metre/issues) · [📋 Changelog](CHANGELOG.md)
+[⬇️ İndir](https://github.com/t8n4/doner-metre/releases/latest) · [🐛 Hata bildir](https://github.com/t8n4/doner-metre/issues) · [📋 Sürüm notları](CHANGELOG.md) · [🇬🇧 English](README.en.md)
 
 </div>

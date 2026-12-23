@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.7.1
+
+### Türkçe
+- Hesapla/Kart sayfası ve paylaşım kartı yeniden tasarlandı.
+- Üç görünüm: fiyatın altında (varsayılan), üzerine gelince ve Döner Modu.
+- İki tam README, dil geçişi ve katkıda bulunanlar bölümü.
+
+### English
+- Redesigned the Calculator/Card page and share card.
+- Three display modes: below price (default), on hover, and Döner Mode.
+- Two complete README versions, language navigation, and contributor credits.
+
 ## 1.7.0
 - Döner Basket: multi-item comparison, quantities, TRY total and selected food equivalents.
 - Add selected prices via context menu and from the manual calculator.

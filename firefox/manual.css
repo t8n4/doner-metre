@@ -14,3 +14,81 @@ input,select,button{font:inherit}input,select{background:var(--panel);color:var(
 @media(max-width:360px){.price-fields{grid-template-columns:1fr}.buttons{flex-direction:column}}
 
 .basket-actions{display:flex;align-items:center;gap:13px;margin-top:15px}.basket-actions button{border-radius:9px;padding:8px 13px;border:1px solid var(--line);background:var(--soft);color:var(--fg);font-size:13px;font-weight:700;cursor:pointer}.basket-actions button:disabled{opacity:.5;cursor:not-allowed}.basket-actions a{font-size:13px;color:var(--primary);font-weight:700;text-decoration:none}.basket-actions a:hover{text-decoration:underline}#basket-status:empty{display:none}
+
+
+/* Calculator workspace. Scoped to preserve shared basket styles. */
+.manual-page {
+  --bg:#fff;--panel:#fff;--fg:#242424;--muted:#70706b;--line:#e2e2df;
+  --primary:#242424;--primary-fg:#fff;--soft:#f5f5f3;--canvas:#f4f4f2;--shadow:none;
+  background:var(--bg);font-size:14px;line-height:1.45;
+}
+.manual-page .top{max-width:1000px;padding:14px 24px}
+.manual-page .brand{gap:9px}
+.manual-page .brand img{width:30px;height:30px}
+.manual-page .brand b{font-size:15px;font-weight:700;letter-spacing:-.2px}
+.manual-page .language select{width:auto;min-width:58px;padding:6px 9px;font-size:12px;border-radius:5px;color:var(--fg)}
+.manual-page main{max-width:1000px;padding:27px 24px 24px}
+.manual-page .intro{margin:0 0 27px}
+.manual-page .intro h1{font-size:27px;letter-spacing:-.65px;line-height:1.2;margin:0 0 5px;font-weight:700}
+.manual-page .intro>p:last-child{font-size:13px;color:var(--muted)}
+.manual-page .workspace{grid-template-columns:minmax(320px,.86fr) minmax(355px,1.14fr);gap:28px;align-items:start}
+.manual-page .panel{min-width:0;padding:0;border:0;background:none;border-radius:0;box-shadow:none}
+.manual-page .preview-panel{border-left:1px solid var(--line);padding-left:28px}
+.manual-page h2{font-size:15px;letter-spacing:0;font-weight:700;margin:0 0 14px}
+.manual-page .price-fields{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:10px}
+.manual-page label>span{font-weight:550;color:var(--muted);font-size:12px;margin:0 0 5px}
+.manual-page input,.manual-page select{border-radius:5px;border:1px solid #d7d7d3;font-size:14px;font-weight:500;height:40px;padding:9px 10px;background:var(--panel)}
+.manual-page #amount{font-weight:650;font-size:17px;font-variant-numeric:tabular-nums}
+.manual-page input:focus,.manual-page select:focus{border-color:#5b5b57;box-shadow:0 0 0 2px #aaa5}
+.manual-page #product{font-size:14px}
+.manual-page .product{margin-top:13px}
+.manual-page .hint{font-size:12px;line-height:1.45;margin:9px 0 0}
+.manual-page .selection-note{font-size:12px;line-height:1.4;border-radius:0;border-left:2px solid #b88659;padding:8px 10px;background:var(--soft);margin:0 0 14px}
+.manual-page .basket-actions{gap:12px;margin-top:14px}
+.manual-page .basket-actions button{border-radius:5px;border:1px solid var(--line);padding:8px 12px;font-weight:650;color:var(--fg);font-size:12px;background:var(--panel)}
+.manual-page .basket-actions button:hover:not(:disabled){background:var(--soft)}
+.manual-page .basket-actions a{font-size:12px;color:#28663d;font-weight:600;text-decoration:none}
+.manual-page .basket-actions a:hover{text-decoration:underline}
+.manual-page .basket-actions button:focus-visible,.manual-page .basket-actions a:focus-visible{outline:2px solid #b88659;outline-offset:2px}
+.manual-page .results-title{margin:22px 0 7px;padding-top:16px;border-top:1px solid var(--line)}
+.manual-page .results{display:grid;gap:0}
+.manual-page .result{background:none;border-radius:0;gap:10px;min-height:44px;padding:8px 0;border-bottom:1px solid var(--line)}
+.manual-page .result-icon{width:29px;height:29px;font-size:22px}
+.manual-page .result-icon svg,.manual-page .result-icon img{width:27px;height:27px;border-radius:2px}
+.manual-page .result .label{font-weight:500;font-size:13px}
+.manual-page .result .value{font-size:19px;letter-spacing:0;font-weight:650;max-width:48%;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.manual-page .status{font-size:13px;line-height:1.5}
+.manual-page .card-heading{align-items:center;margin:0 0 12px;display:flex;justify-content:space-between}
+.manual-page .card-heading h2{margin:0}
+.manual-page .image-format{font-size:11px;color:var(--muted);font-weight:550}
+.manual-page .canvas-frame{padding:14px;min-height:196px;border-radius:5px;border:1px solid var(--line);background:var(--canvas);overflow:hidden;align-items:center}
+.manual-page .canvas-frame canvas{width:100%;height:auto;border:1px solid #d2d2cd;display:block}
+.manual-page .canvas-empty{padding:24px 10px;font-size:13px}
+.manual-page .buttons{justify-content:flex-end;gap:8px;margin-top:11px}
+.manual-page .buttons button{flex:0 1 auto;min-width:112px;font-weight:650;font-size:12px;border-radius:5px;padding:9px 13px;border:1px solid var(--primary)}
+.manual-page .buttons button.secondary{background:var(--panel);border-color:var(--line);color:var(--fg)}
+.manual-page .buttons button:focus-visible{outline:2px solid #b88659;outline-offset:2px}
+.manual-page .buttons button:hover:not(:disabled){filter:none;opacity:.82}
+.manual-page footer{padding:16px 0 0;margin:26px 0 0;border-top:1px solid var(--line);font-size:12px;text-align:left}
+@media(prefers-color-scheme:dark){
+  .manual-page{--bg:#181818;--panel:#202020;--fg:#ededeb;--muted:#aaa9a4;--line:#383835;--primary:#e9e9e4;--primary-fg:#202020;--soft:#272725;--canvas:#252523}
+  .manual-page input,.manual-page select{border-color:#4a4a46}
+  .manual-page input:focus,.manual-page select:focus{border-color:#c7c6bd}
+  .manual-page .basket-actions a{color:#a3d0ae}
+  .manual-page .canvas-frame canvas{border-color:#494943}
+}
+@media(max-width:750px){
+  .manual-page .top{padding:12px 16px}
+  .manual-page main{padding:21px 16px}
+  .manual-page .intro{margin-bottom:24px}
+  .manual-page .intro h1{font-size:24px}
+  .manual-page .workspace{grid-template-columns:minmax(0,1fr);gap:26px}
+  .manual-page .preview-panel{padding:20px 0 0;border-left:0;border-top:1px solid var(--line)}
+  .manual-page .buttons{justify-content:flex-start}
+  .manual-page .canvas-frame{padding:10px}
+}
+@media(max-width:360px){
+  .manual-page .price-fields{grid-template-columns:minmax(0,1fr)}
+  .manual-page .buttons{flex-direction:column}
+  .manual-page .buttons button{width:100%}
+}

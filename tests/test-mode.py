@@ -35,13 +35,26 @@ try:
             initial=page.evaluate("()=>({time:performance.timeOrigin,text:document.querySelector('#price').textContent,style:document.querySelector('#price').getAttribute('style'),rect:document.querySelector('#price').getBoundingClientRect().toJSON(),next:document.querySelector('#after-price').getBoundingClientRect().toJSON(),fill:getComputedStyle(document.querySelector('#price')).webkitTextFillColor})")
             assert not page.locator('[data-doner-metre-replaced]').count()
             assert not worker.evaluate("chrome.storage.local.get('donerMode')").get('donerMode',False)
-            print("Default original pricing and normal conversion PASS",flush=True)
+            page.wait_for_function("""()=>{const el=document.querySelector('#price'),tag=document.querySelector('[data-price="12.500 TL"]');return getComputedStyle(tag).visibility==='visible'&&tag.getBoundingClientRect().top>=el.getBoundingClientRect().bottom-1}""",timeout=12000)
+            print("Default normal mode original amount + conversion STRICTLY BELOW PASS",flush=True)
             if capture:page.screenshot(path=str(Path(profile)/'before.png'))
 
             popup=ctx.new_page();popup.goto(base+'/popup.html')
-            toggle=popup.locator('#dm-doner-mode-enabled')
-            toggle.wait_for();assert not toggle.is_checked()
-            toggle.check()
+            under=popup.locator('#dm-display-mode-under')
+            hover=popup.locator('#dm-display-mode-hover')
+            replace=popup.locator('#dm-display-mode-replace')
+            under.wait_for();assert under.is_checked()
+            if capture:
+                popup.locator('#dm-doner-mode').screenshot(path=str(root/'assets/display-modes.png'))
+            hover.check();page.bring_to_front()
+            page.wait_for_function("()=>[...document.querySelectorAll('[data-doner-metre]')].every(e=>getComputedStyle(e).visibility==='hidden')")
+            assert page.locator('[data-doner-metre-replaced]').count()==0
+            page.locator('#price').hover()
+            page.wait_for_function("()=>{const e=document.querySelector('[data-doner-metre-hover]');return e&&getComputedStyle(e).visibility==='visible'}")
+            page.mouse.move(0,0)
+            page.wait_for_function("getComputedStyle(document.querySelector('[data-doner-metre-hover]')).visibility==='hidden'")
+            print("Separate hover-only global mode, no persistent badges PASS",flush=True)
+            popup.bring_to_front();replace.check()
             page.bring_to_front()
             page.wait_for_function("document.querySelector('#price').getAttribute('data-doner-metre-replaced')==='1'",timeout=12000)
             page.wait_for_function("getComputedStyle(document.querySelector('#price')).webkitTextFillColor==='rgba(0, 0, 0, 0)'")
@@ -85,12 +98,20 @@ try:
             page.wait_for_function("document.querySelector('#price').hasAttribute('data-doner-metre-replaced')")
             print("Hover-only site priority, per-site and global disable/restore PASS",flush=True)
 
-            popup.bring_to_front();toggle.uncheck()
+            # Migration: a user with legacy donerMode=true and no new preference
+            # must still see replacement mode when reopening the popup.
+            worker.evaluate("chrome.storage.local.remove('displayMode')")
+            page.wait_for_function("document.querySelector('#price').hasAttribute('data-doner-metre-replaced')")
+            popup.bring_to_front();popup.reload();replace.wait_for();assert replace.is_checked()
+            print("Legacy donerMode=true migrates to replacement selector PASS",flush=True)
+            under.check()
             page.bring_to_front();page.wait_for_function("!document.querySelector('#price').hasAttribute('data-doner-metre-replaced')")
             assert page.locator('#price').evaluate("e=>getComputedStyle(e).webkitTextFillColor")==initial['fill']
             assert page.evaluate("document.querySelector('#price').getAttribute('style')")==initial['style']
             assert page.evaluate("performance.timeOrigin")==initial['time']
             assert page.locator('[data-doner-metre-replaced]').count()==0
+            page.wait_for_function("""()=>{const el=document.querySelector('#price'),tag=document.querySelector('[data-price="12.500 TL"]');return getComputedStyle(tag).visibility==='visible'&&tag.getBoundingClientRect().top>=el.getBoundingClientRect().bottom-1}""")
+            assert worker.evaluate("chrome.storage.local.get(['displayMode','donerMode'])")=={'displayMode':'under','donerMode':False}
             assert not errors,errors
             print("Popup off restores original exactly without reload; no page errors PASS",flush=True)
             if capture:

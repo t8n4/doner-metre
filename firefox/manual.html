@@ -10,16 +10,15 @@
 <script src="basket-core.js" defer></script>
 <script src="manual.js" defer></script>
 </head>
-<body>
+<body class="manual-page">
 <header class="top">
-  <div class="brand"><img src="icons/icon48.png" alt=""><div><b>Döner Metre</b><small data-i18n="subbrand">Fiyatı yemeğe çevir.</small></div></div>
+  <div class="brand"><img src="icons/icon48.png" alt=""><b>Döner Metre</b></div>
   <label class="language"><span class="sr-only" data-i18n="language">Dil</span><select id="language"><option value="tr">TR</option><option value="en">EN</option></select></label>
 </header>
 <main>
   <div class="intro">
-    <p class="eyebrow" data-i18n="eyebrow">MANUEL DÖNÜŞTÜRÜCÜ</p>
-    <h1 data-i18n="title">Bu fiyat kaç yemek eder?</h1>
-    <p data-i18n="intro">Fiyatı gir, karşılığını hesapla ve kendi paylaşım kartını oluştur.</p>
+    <h1 data-i18n="title">Fiyatı hesapla</h1>
+    <p data-i18n="intro">Tutarını gir, yemek karşılığını ve paylaşım görselini oluştur.</p>
   </div>
   <div class="workspace">
     <section class="panel" aria-labelledby="convert-heading">
@@ -38,7 +37,7 @@
       <div id="results" class="results" aria-live="polite"></div>
     </section>
     <section class="panel preview-panel" aria-labelledby="card-heading">
-      <div class="card-heading"><div><p class="eyebrow" data-i18n="cardEyebrow">PAYLAŞ</p><h2 id="card-heading" data-i18n="cardTitle">Paylaşım kartı</h2></div><span class="pill">PNG</span></div>
+      <div class="card-heading"><h2 id="card-heading" data-i18n="cardTitle">Paylaşım kartı</h2><span class="image-format">PNG</span></div>
       <div class="canvas-frame"><canvas id="card" aria-label="Döner Metre paylaşım kartı" hidden></canvas><div id="canvas-empty" class="canvas-empty" data-i18n="emptyCard">Geçerli bir fiyat girince kart burada oluşur.</div></div>
       <div class="buttons"><button id="download" type="button" disabled data-i18n="download">PNG indir</button><button id="copy" class="secondary" type="button" disabled data-i18n="copy">Görseli kopyala</button></div>
       <p id="card-status" role="status" aria-live="polite" class="hint"></p>

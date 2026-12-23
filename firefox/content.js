@@ -16,6 +16,7 @@
   let settings=normalize(defaults),ready=false,job=null,scheduled=false,debounce=null,needsFull=false,paintDirty=false,repaintIterator=null;
   let site=siteFor(settings);
   const active=()=>settings.enabled&&site.enabled;
+  const currentDisplay=()=>globalThis.DonerSites.displayMode(settings,site);
   const tags=new Map(),dirty=new Set();
   const replacedPrices=new Set(),MODE_MARK="data-doner-metre-replaced";let modeRevision=0;
   // All rendered indicators live outside the site's content tree, with zero layout footprint.
@@ -38,7 +39,7 @@
   }
   function restoreAllPrices(){for(const el of replacedPrices)restorePrice(el);}
   function canReplace(el,t,r){
-    if(settings.donerMode!==true||site.mode!=="auto"||t.isOld||t.hits.length!==1||t.modeRevision!==modeRevision||el.hasAttribute(MODE_MARK))return false;
+    if(currentDisplay()!=="replace"||t.isOld||t.hits.length!==1||t.modeRevision!==modeRevision||el.hasAttribute(MODE_MARK))return false;
     // A price that is nested, straddles lines, or includes other text is never
     // concealed. The original site DOM and all inline style values remain intact.
     if(el.children.length||!["SPAN","DIV","P","STRONG","B","EM","SMALL","H1","H2","H3","H4","H5","H6","LABEL","TD"].includes(el.tagName))return false;
@@ -127,19 +128,21 @@
   function layout(){
     restoreAllPrices();
     if(document.hidden||!active())return;
-    const occupied=[];
+    const occupied=[],display=currentDisplay();
     for(const el of visible){
       const t=tags.get(el);if(!t||!el.isConnected)continue;
       setVisible(t.tag,false);
-      if(t.isOld||site.mode==="hover")continue;
+      if(t.isOld||display==="hover")continue;
       const r=priceRect(el);
       if(r.right<0||r.left>innerWidth||r.bottom<0||r.top>innerHeight)continue;
       const hit=document.elementFromPoint(Math.max(1,Math.min(innerWidth-1,(r.left+r.right)/2)),Math.max(1,Math.min(innerHeight-1,(r.top+r.bottom)/2)));
       if(!hit||!(hit===el||el.contains(hit)||hit.contains(el)))continue;
-      if(tryReplace(el,t,r,occupied))continue;
+      if(display==="replace"){tryReplace(el,t,r,occupied);continue;}
       if(el===hoverEl)continue;
       const w=t.tag.offsetWidth,h=t.tag.offsetHeight,row=t.tag.shadowRoot.querySelector(".row");if(!w||!h||row.scrollWidth>row.clientWidth+1)continue;
-      const candidates=[[r.left,r.bottom+2],[r.right-w,r.bottom+2],[r.right+4,r.top+(r.height-h)/2],[r.left-w-4,r.top+(r.height-h)/2]];
+      // Normal display is strictly below the original price; if no existing
+      // space is safe, the original remains and its hover card provides details.
+      const candidates=[[r.left,r.bottom+2],[r.right-w,r.bottom+2],[(r.left+r.right-w)/2,r.bottom+2]];
       for(const [x,y] of candidates){
         const b={left:x,right:x+w,top:y,bottom:y+h};
         if(!occupied.some(a=>intersects(a,b))&&freeSpace(el,x,y,w,h)){
@@ -377,14 +380,14 @@
   });
   api.storage.onChanged.addListener((changes,area)=>{
     if(area!=="local")return;
-    const keys=["enabled","mode","lang","selected","chicken","beef","iskender","cag","cagShis","iskenderPortion","chickenGrams","beefGrams","rates","rateDate","customFoods","siteProfiles","donerMode"];if(!keys.some(k=>k in changes))return;
+    const keys=["enabled","mode","lang","selected","chicken","beef","iskender","cag","cagShis","iskenderPortion","chickenGrams","beefGrams","rates","rateDate","customFoods","siteProfiles","donerMode","displayMode"];if(!keys.some(k=>k in changes))return;
     const previous=active(),oldRates=settings.rates,previousCount=settings.selected.length,oldSite=site;
     restoreAllPrices();
     for(const k of keys)if(k in changes)settings[k]=changes[k].newValue??defaults[k];
     settings=normalize(settings);site=siteFor(settings);
     if(!active()){clear();return;}
     if(!previous||(!previousCount&&settings.selected.length)||changes.rates&&Object.keys(settings.rates).some(k=>!(k in oldRates))){full();return;}
-    if(changes.donerMode||changes.siteProfiles)requestLayout();
+    if(changes.displayMode||changes.donerMode||changes.siteProfiles)requestLayout();
     if(changes.customFoods||site.size!==oldSite.size||changes.rates||changes.rateDate||changes.chicken||changes.beef||changes.iskender||changes.cag||changes.cagShis||changes.iskenderPortion||changes.chickenGrams||changes.beefGrams||changes.selected||changes.lang||changes.mode){modeRevision++;paintDirty=true;if(document.hidden)needsFull=true;else schedule();}
   });
 })();

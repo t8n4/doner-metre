@@ -7,14 +7,14 @@
   const text={
     tr:{
       title:"Bu siteye özel",enabled:"Bu sitede etkin",mode:"Görünüm",
-      auto:"Otomatik + üzerine gel",hover:"Sadece üzerine gelince",size:"Rozet boyutu",
+      auto:"Genel görünümü kullan",hover:"Sadece üzerine gelince",size:"Rozet boyutu",
       small:"Küçük",normal:"Normal",large:"Büyük",reset:"Varsayılana dön",
       note:"Ayarlar yalnızca bu site için geçerli.",inactive:"Bu sayfa desteklenmiyor.",
       saved:"Site ayarı kaydedildi.",fail:"Site ayarı kaydedilemedi.",loading:"Site yükleniyor…"
     },
     en:{
       title:"Site settings",enabled:"Enabled on this site",mode:"Display",
-      auto:"Automatic + hover",hover:"Hover only",size:"Badge size",
+      auto:"Use global display",hover:"Hover only",size:"Badge size",
       small:"Small",normal:"Normal",large:"Large",reset:"Reset to default",
       note:"These settings apply only to this site.",inactive:"This page is not supported.",
       saved:"Site setting saved.",fail:"Couldn’t save site setting.",loading:"Loading site…"

@@ -4,8 +4,8 @@
   if(!D||!B||!api)return;
   const $=id=>document.getElementById(id);
   const texts={
-    tr:{subbrand:"Fiyatı yemeğe çevir.",language:"Dil",eyebrow:"MANUEL DÖNÜŞTÜRÜCÜ",title:"Bu fiyat kaç yemek eder?",intro:"Fiyatı gir, karşılığını hesapla ve kendi paylaşım kartını oluştur.",inputs:"Fiyat bilgileri",amount:"Tutar",currency:"Para birimi",product:"Ürün adı (isteğe bağlı)",productExample:"Örneğin: Oyun konsolu",settingsHint:"Yemek fiyatları, gramajlar ve kurlar eklenti ayarlarından alınır.",results:"Yemek karşılığı",cardEyebrow:"PAYLAŞ",cardTitle:"Paylaşım kartı",emptyCard:"Geçerli bir fiyat girince kart burada oluşur.",download:"PNG indir",copy:"Görseli kopyala",footer:"Kart tamamen cihazında oluşturulur. Sonuçlar yaklaşık değerlerdir.",invalid:"Geçerli bir fiyat gir.",rate:"Bu para birimi için geçerli kur yok. Başka bir para birimi seçebilir veya eklenti ayarlarından kurları güncelleyebilirsin.",noFood:"Eklenti ayarlarından en az bir yemek seç.",selected:"Seçilen metin",verify:"Birden fazla fiyat bulundu; ilk fiyatı kullandık. Kontrol edebilirsin.",assumed:"Para birimi bulunamadı. Tutarı ve para birimini kontrol et.",missing:"Fiyat bulunamadı. Aşağıdaki alanlara elle girebilirsin.",cardDefault:"Bu fiyat kaç yemek eder?",worth:"YEMEK KARŞILIĞI",disclaimer:"Yaklaşık karşılık · Döner Metre",copied:"Görsel panoya kopyalandı.",copyFailed:"Panoya kopyalanamadı. PNG dosyasını indirip paylaşabilirsin.",downloaded:"PNG dosyası hazır.",renderFailed:"Kart oluşturulamadı. Tekrar deneyebilirsin.",addBasket:"Sepete ekle",viewBasket:"Sepeti aç",basketAdded:"Ürün Döner Sepetine eklendi.",basketFailed:"Sepete eklenemedi. Fiyatı kontrol et veya sepeti boşalt."},
-    en:{subbrand:"Turn prices into food.",language:"Language",eyebrow:"MANUAL CONVERTER",title:"How much food is this worth?",intro:"Enter a price, calculate its food equivalents and make your own share card.",inputs:"Price details",amount:"Amount",currency:"Currency",product:"Product name (optional)",productExample:"Example: Game console",settingsHint:"Food prices, portions and exchange rates come from your extension settings.",results:"Food equivalents",cardEyebrow:"SHARE",cardTitle:"Share card",emptyCard:"Your card appears here when you enter a valid price.",download:"Download PNG",copy:"Copy image",footer:"The card is generated on your device. Results are approximate.",invalid:"Enter a valid price.",rate:"No valid exchange rate is available for this currency. Choose another currency or update the rates in extension settings.",noFood:"Select at least one food in the extension settings.",selected:"Selected text",verify:"Multiple prices were found; the first one is used. Please double-check.",assumed:"No currency was detected. Check the amount and currency.",missing:"No price was detected. Enter one below.",cardDefault:"How much food is this worth?",worth:"FOOD EQUIVALENT",disclaimer:"Approximate equivalents · Döner Metre",copied:"Image copied to your clipboard.",copyFailed:"Could not copy the image. Download the PNG and share it instead.",downloaded:"PNG file ready.",renderFailed:"Couldn't create the card. Try again.",addBasket:"Add to basket",viewBasket:"View basket",basketAdded:"Item added to Döner Basket.",basketFailed:"Could not add the item. Check the price or make room in the basket."}
+    tr:{subbrand:"Fiyatı yemeğe çevir.",language:"Dil",eyebrow:"MANUEL DÖNÜŞTÜRÜCÜ",title:"Fiyatı hesapla",intro:"Tutarını gir, yemek karşılığını ve paylaşım görselini oluştur.",inputs:"Fiyat bilgileri",amount:"Tutar",currency:"Para birimi",product:"Ürün adı (isteğe bağlı)",productExample:"Örneğin: Oyun konsolu",settingsHint:"Yemek fiyatları, gramajlar ve kurlar eklenti ayarlarından alınır.",results:"Yemek karşılığı",cardEyebrow:"PAYLAŞ",cardTitle:"Paylaşım kartı",emptyCard:"Geçerli bir fiyat girince kart burada oluşur.",download:"PNG indir",copy:"Görseli kopyala",footer:"Kart tamamen cihazında oluşturulur. Sonuçlar yaklaşık değerlerdir.",invalid:"Geçerli bir fiyat gir.",rate:"Bu para birimi için geçerli kur yok. Başka bir para birimi seçebilir veya eklenti ayarlarından kurları güncelleyebilirsin.",noFood:"Eklenti ayarlarından en az bir yemek seç.",selected:"Seçilen metin",verify:"Birden fazla fiyat bulundu; ilk fiyatı kullandık. Kontrol edebilirsin.",assumed:"Para birimi bulunamadı. Tutarı ve para birimini kontrol et.",missing:"Fiyat bulunamadı. Aşağıdaki alanlara elle girebilirsin.",cardDefault:"Bu fiyat kaç yemek eder?",worth:"YEMEK KARŞILIĞI",disclaimer:"Yaklaşık karşılık · Döner Metre",copied:"Görsel panoya kopyalandı.",copyFailed:"Panoya kopyalanamadı. PNG dosyasını indirip paylaşabilirsin.",downloaded:"PNG dosyası hazır.",renderFailed:"Kart oluşturulamadı. Tekrar deneyebilirsin.",addBasket:"Sepete ekle",viewBasket:"Sepeti aç",basketAdded:"Ürün Döner Sepetine eklendi.",basketFailed:"Sepete eklenemedi. Fiyatı kontrol et veya sepeti boşalt."},
+    en:{subbrand:"Turn prices into food.",language:"Language",eyebrow:"MANUAL CONVERTER",title:"Calculate a price",intro:"Enter an amount to see its food equivalents and create a share image.",inputs:"Price details",amount:"Amount",currency:"Currency",product:"Product name (optional)",productExample:"Example: Game console",settingsHint:"Food prices, portions and exchange rates come from your extension settings.",results:"Food equivalents",cardEyebrow:"SHARE",cardTitle:"Share card",emptyCard:"Your card appears here when you enter a valid price.",download:"Download PNG",copy:"Copy image",footer:"The card is generated on your device. Results are approximate.",invalid:"Enter a valid price.",rate:"No valid exchange rate is available for this currency. Choose another currency or update the rates in extension settings.",noFood:"Select at least one food in the extension settings.",selected:"Selected text",verify:"Multiple prices were found; the first one is used. Please double-check.",assumed:"No currency was detected. Check the amount and currency.",missing:"No price was detected. Enter one below.",cardDefault:"How much food is this worth?",worth:"FOOD EQUIVALENT",disclaimer:"Approximate equivalents · Döner Metre",copied:"Image copied to your clipboard.",copyFailed:"Could not copy the image. Download the PNG and share it instead.",downloaded:"PNG file ready.",renderFailed:"Couldn't create the card. Try again.",addBasket:"Add to basket",viewBasket:"View basket",basketAdded:"Item added to Döner Basket.",basketFailed:"Could not add the item. Check the price or make room in the basket."}
   };
   let storage={},lang="tr",selectedText="",selectionHint="",initialized=false;
   let generation=0,timer=null,cardReady=false,basketBusy=false;
@@ -105,9 +105,6 @@
     }
     return iconCache.get(src);
   }
-  function round(ctx,x,y,w,h,r,color){
-    ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=color;ctx.fill();
-  }
   function fit(ctx,text,width,size,min=18,weight=700){
     ctx.font=weight+" "+size+"px system-ui, sans-serif";
     while(size>min&&ctx.measureText(text).width>width){size-=2;ctx.font=weight+" "+size+"px system-ui, sans-serif";}
@@ -120,38 +117,39 @@
     if(id!==generation)return;
     const canvas=$("card"),ctx=canvas.getContext("2d",{alpha:false});
     if(!ctx)throw Error("canvas unavailable");
-    const width=1200,columns=parts.length===1?1:parts.length>8?3:2;
-    const rows=Math.ceil(parts.length/columns),top=378,rowHeight=160,pad=58,gutter=18,height=top+rows*rowHeight+99;
+    const width=1200,columns=parts.length===1?1:2;
+    const rows=Math.ceil(parts.length/columns),pad=58,top=328,rowHeight=112,gutter=52,height=top+rows*rowHeight+84;
     canvas.width=width;canvas.height=height;
-    const gradient=ctx.createLinearGradient(0,0,width,height);gradient.addColorStop(0,"#163728");gradient.addColorStop(.64,"#244836");gradient.addColorStop(1,"#405b39");
-    ctx.fillStyle=gradient;ctx.fillRect(0,0,width,height);
-    ctx.globalAlpha=.12;ctx.fillStyle="#d3e6be";ctx.beginPath();ctx.arc(width-80,-35,270,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(35,height+55,300,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
-    round(ctx,pad,48,70,70,20,"#f3ebd5");
+    const ink="#292722",muted="#68635b",rule="#d8d2c8",accent="#8d482e";
+    ctx.fillStyle="#faf8f2";ctx.fillRect(0,0,width,height);
+    ctx.fillStyle=accent;ctx.fillRect(0,0,width,12);
     const logo=await (logoPromise??=loadImage(api.runtime.getURL("icons/icon128.png")));
     if(id!==generation)return;
-    if(logo)ctx.drawImage(logo,pad+9,57,52,52);
-    else{ctx.font="42px sans-serif";ctx.fillText("🌯",pad+7,101);}
-    ctx.fillStyle="#fff9e9";ctx.font="700 32px system-ui, sans-serif";ctx.fillText("Döner Metre",pad+91,93);
-    ctx.font="700 22px system-ui, sans-serif";ctx.fillStyle="#c7d6bd";ctx.fillText(t("worth"),pad,161);
-    const title=product||t("cardDefault");ctx.fillStyle="#fff9e9";ctx.fillText(fit(ctx,title,width-2*pad,50,28,700),pad,225);
-    const amountText=formatPrice(amount,currency);
-    ctx.fillStyle="#f0c779";ctx.fillText(fit(ctx,amountText,width-2*pad,90,42,800),pad,322);
+    if(logo)ctx.drawImage(logo,pad,43,50,50);
+    else{ctx.font="38px 'Segoe UI Emoji',sans-serif";ctx.fillText("🌯",pad,81);}
+    ctx.fillStyle=ink;ctx.font="700 29px system-ui, sans-serif";ctx.fillText("Döner Metre",pad+64,79);
+    ctx.beginPath();ctx.strokeStyle=rule;ctx.lineWidth=2;ctx.moveTo(pad,113);ctx.lineTo(width-pad,113);ctx.stroke();
+    const title=product||t("cardDefault");
+    ctx.fillStyle=ink;ctx.fillText(fit(ctx,title,width-2*pad,42,25,650),pad,169);
+    ctx.fillStyle=ink;ctx.fillText(fit(ctx,formatPrice(amount,currency),width-2*pad,86,37,750),pad,260);
     if(currency!=="TRY"){
-      ctx.fillStyle="#d2e1cd";ctx.font="600 24px system-ui,sans-serif";ctx.fillText("≈ "+formatPrice(amount*settings.rates[currency],"TRY"),pad,355);
+      ctx.fillStyle=muted;ctx.font="500 24px system-ui,sans-serif";ctx.fillText("≈ "+formatPrice(amount*settings.rates[currency],"TRY"),pad,295);
     }
+    ctx.fillStyle=muted;ctx.font="650 19px system-ui,sans-serif";ctx.fillText(t("worth"),pad,top-9);
     const cellWidth=(width-2*pad-(columns-1)*gutter)/columns;
     for(let i=0;i<parts.length;i++){
       const p=parts[i],x=pad+(i%columns)*(cellWidth+gutter),y=top+Math.floor(i/columns)*rowHeight;
-      round(ctx,x,y,cellWidth,rowHeight-18,18,"#f7f2df");
-      round(ctx,x+20,y+31,79,79,16,"#e3e8d5");
-      if(images[i])ctx.drawImage(images[i],x+31,y+42,57,57);
-      else{ctx.font="44px 'Segoe UI Emoji',sans-serif";ctx.fillText(p.emoji||"🍽️",x+29,y+89);}
-      const textX=x+116,available=cellWidth-135;
-      ctx.fillStyle="#244331";ctx.fillText(fit(ctx,p.display,available,52,25,800),textX,y+73);
-      ctx.fillStyle="#4f6453";ctx.fillText(fit(ctx,p.label,available,23,17,600),textX,y+109);
+      ctx.beginPath();ctx.strokeStyle=rule;ctx.lineWidth=1.5;ctx.moveTo(x,y);ctx.lineTo(x+cellWidth,y);ctx.stroke();
+      if(images[i])ctx.drawImage(images[i],x+2,y+28,52,52);
+      else{ctx.font="44px 'Segoe UI Emoji',sans-serif";ctx.fillText(p.emoji||"🍽️",x+2,y+68);}
+      const textX=x+69,available=cellWidth-74;
+      ctx.fillStyle=ink;ctx.fillText(fit(ctx,p.display,available,48,23,720),textX,y+52);
+      ctx.fillStyle=muted;ctx.fillText(fit(ctx,p.label,available,23,17,500),textX,y+84);
     }
-    ctx.fillStyle="#d2e1cd";ctx.font="600 22px system-ui,sans-serif";ctx.fillText(t("disclaimer"),pad,height-38);
-    ctx.textAlign="right";ctx.fillText("github.com/t8n4/doner-metre",width-pad,height-38);ctx.textAlign="left";
+    const footerY=top+rows*rowHeight;
+    ctx.beginPath();ctx.strokeStyle=rule;ctx.lineWidth=2;ctx.moveTo(pad,footerY);ctx.lineTo(width-pad,footerY);ctx.stroke();
+    ctx.fillStyle=muted;ctx.font="500 19px system-ui,sans-serif";ctx.fillText(t("disclaimer"),pad,height-31);
+    ctx.textAlign="right";ctx.fillText("github.com/t8n4/doner-metre",width-pad,height-31);ctx.textAlign="left";
     $("card").hidden=false;$("canvas-empty").hidden=true;
     cardReady=true;$("download").disabled=false;$("copy").disabled=!(navigator.clipboard?.write&&globalThis.ClipboardItem);
   }
