@@ -24,6 +24,8 @@
 > [!TIP]
 > **İlk defa mı kuruyorsun?** ZIP dosyasını tarayıcıya sürükleme! Önce dosyaları bir klasöre ayıkla, sonra **Chromium** klasörünü paketlenmemiş uzantı olarak yükle. [Resimli kurulum rehberine atla.](#kurulum)
 
+> Bu README, **v1.7.1** sürümünün tamamını anlatır. Önceki sürümlerin geçmişi [CHANGELOG](CHANGELOG.md) dosyasındadır.
+
 ## İçindekiler
 
 [Proje hakkında](#proje-hakkında) · [Özellikler](#ozellikler) · [Kurulum](#kurulum) · [Sorun giderme](#sorun-giderme) · [Hesaplama](#hesaplama) · [Geliştirme](#gelistirme) · [Gizlilik](#gizlilik) · [Katkıda bulunanlar](#contributors) · [English](README.en.md)
@@ -51,7 +53,7 @@ Bir web sayfasındaki TL veya desteklenen döviz fiyatını seçtiğin yemekleri
 
 Dört hazır yemeğin tamamını ve en fazla 12 özel yemeği aynı anda seçebilirsin.
 
-## 🆕 1.7.1 — Yeni hesaplayıcı ve üç görünüm modu
+## 🆕 Güncel sürüm v1.7.1 — Yeni hesaplayıcı ve üç görünüm modu
 
 Hesapla/Kart sayfası yeniden tasarlandı; manuel hesaplama, PNG paylaşım kartı ve sepete aktarma aynı yerden kullanılabiliyor.
 
@@ -65,7 +67,7 @@ Hesapla/Kart sayfası yeniden tasarlandı; manuel hesaplama, PNG paylaşım kart
 
 Görünüm değişiklikleri açık sayfalarda anlık uygulanır. Sığmayan alanlarda, ödeme ve bakiye gibi hassas bölümlerde orijinal fiyatı korumaya öncelik verilir.
 
-## 1.7.0 — Döner Sepeti ve Döner Modu
+## 🧺 Döner Sepeti ve alışveriş karşılaştırması
 
 | Özellik | Nasıl kullanılır? |
 | :--- | :--- |
@@ -83,7 +85,7 @@ Görünüm değişiklikleri açık sayfalarda anlık uygulanır. Sığmayan alan
 
 > Döner Sepeti yalnızca karşılaştırma listesi; bir mağazaya sipariş iletmez. Döner Modu da mağazanın gerçek fiyatını değiştirmez. Gerçek tutar güvende kalır; fiyatın üzerine gelerek görebilirsin. Dar veya uygun olmayan alanlarda ve yalnızca üzerine gelme modundaki sitelerde orijinal fiyat korunur.
 
-## 🆕 1.6.0 ile neler yeni?
+## 🧩 Özel yemekler, hesaplayıcı ve paylaşım
 
 | Özellik | Nasıl kullanılır? |
 | :--- | :--- |

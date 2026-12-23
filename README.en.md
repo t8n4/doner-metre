@@ -24,6 +24,8 @@ A free, ad-free, lightweight browser extension that compares online prices with 
 > [!TIP]
 > **Installing for the first time?** Do not drag the ZIP into your browser. Extract it, then load the **Chromium folder** as an unpacked extension. [Jump to the illustrated installation guide.](#installation)
 
+> This README describes the complete **v1.7.1** release. For earlier releases, see the [CHANGELOG](CHANGELOG.md).
+
 ## Contents
 
 [About](#about) · [Features](#features) · [Installation](#installation) · [Troubleshooting](#troubleshooting) · [Calculation](#calculation) · [Development](#development) · [Privacy](#privacy) · [Contributors](#contributors) · [Türkçe](README.md)
@@ -51,7 +53,7 @@ Compare TRY and supported foreign-currency prices with the cost of your selected
 
 Select all four built-in foods and up to 12 custom foods at the same time.
 
-## 🆕 1.7.1 — Redesigned calculator and three display modes
+## 🆕 Current release v1.7.1 — Redesigned calculator and three display modes
 
 The Calculator/Card page has been redesigned. Manual conversion, PNG share cards and adding items to your basket are all available from the same place.
 
@@ -65,7 +67,7 @@ The Calculator/Card page has been redesigned. Manual conversion, PNG share cards
 
 Display settings update on open pages without a reload. When space is limited, or on protected areas such as payment and balance fields, the original price takes priority.
 
-## 1.7.0 — Döner Basket and Döner Mode
+## 🧺 Döner Basket and shopping comparison
 
 | Feature | How to use it |
 | :--- | :--- |
@@ -83,7 +85,7 @@ Display settings update on open pages without a reload. When space is limited, o
 
 > The basket is only a comparison list; it does not send orders to a merchant. Döner Mode does not alter a store's real price. The original amount remains available on hover, and unsafe or narrow layouts retain the original price.
 
-## 1.6.0 — Custom foods, site settings and share cards
+## 🧩 Custom foods, calculator and sharing
 
 | Feature | How to use it |
 | :--- | :--- |
