@@ -3,8 +3,8 @@
   const extra={intervalMinutes:3,rateChecked:0,rateHealth:[]};
   const links={"Frankfurter":"https://frankfurter.dev/","FloatRates":"https://www.floatrates.com/","Currency API":"https://github.com/fawazahmed0/exchange-api"};
   const messages={
-    tr:{title:"Döner Metre",selectfood:"Yemek seç",foodhint:"Başlangıç fiyatları tahmini. Kutucuklardan değiştirebilirsin.",rates:"Döviz kurları",auto:"Otomatik güncelle",interval:"Aralık (dk)",sources:"Kaynaklar ve manuel kurlar",ratehint:"Kuru elle değiştirince otomatik güncelleme kapanır. Kaynaklar referans kuru sağlar; canlı alım-satım kuru değildir.",save:"Kaydet",privacy:"Sayfa verileri cihazında kalır.",price:"Fiyat gir",choose:"Yemek seç",check:"Kontrol",never:"Henüz kontrol edilmedi",source:"kaynak",pending:"Bekliyor",connected:"Bağlı",saved:"Kaydedildi",invalid:"Fiyat veya aralığı kontrol et.",failed:"Kaydedilemedi.",refreshing:"3 kaynak kontrol ediliyor…",ratefail:"Kur alınamadı, önbellek korunuyor.",fresh:"Son kontrol güncel.",updated:"kaynak güncellendi.",refresh:"Şimdi güncelle",enabled:"Eklentiyi etkinleştir",manual:"Manuel",skewer:"Şiş",serving:"Porsiyon",total:"Toplam",grams:"Gramaj"},
-    en:{title:"Döner Meter",selectfood:"Choose dishes",foodhint:"Estimated starting prices. Edit them in the cards.",rates:"Exchange rates",auto:"Auto refresh",interval:"Interval (min)",sources:"Sources and manual rates",ratehint:"Editing a rate turns off auto refresh. Sources provide reference rates, not live trading prices.",save:"Save",privacy:"Page data stays on your device.",price:"Enter a price",choose:"Choose a dish",check:"Checked",never:"Not checked yet",source:"sources",pending:"Pending",connected:"Connected",saved:"Saved",invalid:"Check the price or interval.",failed:"Couldn't save.",refreshing:"Checking 3 sources…",ratefail:"Rates unavailable; cached rates kept.",fresh:"Recently checked.",updated:"sources refreshed.",refresh:"Refresh now",enabled:"Enable extension",manual:"Manual",skewer:"Skewer",serving:"Serving",total:"Total",grams:"Weight"}
+    tr:{title:"Döner Metre",selectfood:"Yemek seç",foodhint:"Başlangıç fiyatları tahmini. Kutucuklardan değiştirebilirsin.",rates:"Döviz kurları",auto:"Otomatik güncelle",interval:"Aralık (dk)",sources:"Kaynaklar ve manuel kurlar",ratehint:"Kuru elle değiştirince otomatik güncelleme kapanır. Kaynaklar referans kuru sağlar; canlı alım-satım kuru değildir.",save:"Kaydet",privacy:"Sayfa verileri cihazında kalır.",price:"Fiyat gir",choose:"Yemek seç",check:"Kontrol",never:"Henüz kontrol edilmedi",source:"kaynak",pending:"Bekliyor",connected:"Bağlı",saved:"Kaydedildi",invalid:"Fiyat veya aralığı kontrol et.",failed:"Kaydedilemedi.",refreshing:"3 kaynak kontrol ediliyor…",ratefail:"Kur alınamadı, önbellek korunuyor.",fresh:"Son kontrol güncel.",updated:"kaynak güncellendi.",refresh:"Şimdi güncelle",enabled:"Eklentiyi etkinleştir",manual:"Manuel",skewer:"Şiş",serving:"Porsiyon",total:"Toplam",grams:"Gramaj",customLink:"＋ Özel yemek",manualLink:"Hesapla / kart oluştur",customUnit:"1 adet fiyatı"},
+    en:{title:"Döner Meter",selectfood:"Choose dishes",foodhint:"Estimated starting prices. Edit them in the cards.",rates:"Exchange rates",auto:"Auto refresh",interval:"Interval (min)",sources:"Sources and manual rates",ratehint:"Editing a rate turns off auto refresh. Sources provide reference rates, not live trading prices.",save:"Save",privacy:"Page data stays on your device.",price:"Enter a price",choose:"Choose a dish",check:"Checked",never:"Not checked yet",source:"sources",pending:"Pending",connected:"Connected",saved:"Saved",invalid:"Check the price or interval.",failed:"Couldn't save.",refreshing:"Checking 3 sources…",ratefail:"Rates unavailable; cached rates kept.",fresh:"Recently checked.",updated:"sources refreshed.",refresh:"Refresh now",enabled:"Enable extension",manual:"Manual",skewer:"Skewer",serving:"Serving",total:"Total",grams:"Weight",customLink:"＋ Custom food",manualLink:"Calculate / share card",customUnit:"Price per item"}
   };
   let current=D.normalize(),extraState={...extra},lang="tr";
   const t=k=>messages[lang][k],grid=$("foodGrid");
@@ -28,6 +28,18 @@
     }
     grid.append(card);
   });
+  function renderCustom(){
+    for(const x of grid.querySelectorAll(".custom-food"))x.remove();
+    for(const food of current.customFoods){
+      const card=document.createElement("div");card.className="food-card custom-food";
+      const choice=document.createElement("label");choice.className="food-choice";
+      const check=document.createElement("input");check.type="checkbox";check.name="food";check.value=food.key;check.checked=current.selected.includes(food.key);check.setAttribute("aria-label",food.label);
+      const name=document.createElement("strong");name.textContent=food.label;
+      choice.append(D.icon(food.key,food),check,name);
+      const portion=document.createElement("small");portion.textContent=t("customUnit");
+      const price=document.createElement("span");price.className="custom-price";price.textContent=D.format(food.price,lang)+" ₺";card.append(choice,portion,price);grid.append(card);
+    }
+  }
   function localize(){
     document.documentElement.lang=lang;document.title=t("title");
     document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));
@@ -41,19 +53,19 @@
     $("qty-title-cag").textContent=t("skewer");$("qty-title-iskender").textContent=t("serving");
     $("cagShis").setAttribute("aria-label",t("skewer"));$("iskenderPortion").setAttribute("aria-label",t("serving"));
     for(const o of $("iskenderPortion").options)o.textContent=D.format(Number(o.value),lang);
-    health();preview();
+    renderCustom();selectionUI();health();preview();
   }
   function chosen(){return [...grid.querySelectorAll("[name=food]:checked")].map(e=>e.value);}
-  function selectionUI(){const count=chosen().length;$("selectedCount").textContent=count+"/"+D.foods.length;}
+  function selectionUI(){const count=chosen().length;$("selectedCount").textContent=count+"/"+(D.foods.length+current.customFoods.length);}
   grid.addEventListener("change",ev=>{if(ev.target.name==="food"){
-    selectionUI();preview();api.storage.local.set({selected:chosen()});
+    current.selected=chosen();selectionUI();preview();api.storage.local.set({selected:current.selected});
   }});
   function settings(){
     const rates={...current.rates};
     for(const code of ["USD","EUR","GBP"]){const el=$(code.toLowerCase()),val=D.number(el.value);if(el.dataset.edited==="yes"&&val>0)rates[code]=val;}
-    return {enabled:$("enabled").checked,selected:chosen(),lang,...Object.fromEntries(D.foods.map(f=>[f.key,D.number($(f.key).value)])),autoRates:$("autoRates").checked,rates,intervalMinutes:Number($("interval").value),foodPriceVersion:1,cagUnitVersion:1,chickenGrams:Number($("chickenGrams").value)||100,beefGrams:Number($("beefGrams").value)||100,cagShis:Number($("cagShis").value)||2,iskenderPortion:Number($("iskenderPortion").value)||1};
+    return {enabled:$("enabled").checked,selected:chosen(),customFoods:current.customFoods,lang,...Object.fromEntries(D.foods.map(f=>[f.key,D.number($(f.key).value)])),autoRates:$("autoRates").checked,rates,intervalMinutes:Number($("interval").value),foodPriceVersion:1,cagUnitVersion:1,chickenGrams:Number($("chickenGrams").value)||100,beefGrams:Number($("beefGrams").value)||100,cagShis:Number($("cagShis").value)||2,iskenderPortion:Number($("iskenderPortion").value)||1};
   }
-  function preview(){const v=settings();for(const k of ["chicken","beef"])$("total-"+k).textContent=t("total")+": "+D.format((v[k]||0)*v[k+"Grams"]/100,lang)+" ₺";$("total-cag").textContent=t("total")+": "+D.format((v.cag||0)*v.cagShis,lang)+" ₺";$("total-iskender").textContent=t("total")+": "+D.format((v.iskender||0)*v.iskenderPortion,lang)+" ₺";$("preview").replaceChildren();if(!D.foods.every(f=>v[f.key]>0)){$("preview").textContent=t("price");return;}if(!v.selected.length){$("preview").textContent=t("choose");return;}D.convert(450,v).forEach((x,i)=>{if(i)$("preview").append(" · ");$("preview").append(D.icon(x.key),document.createTextNode(x.display));});}
+  function preview(){const v=settings();for(const k of ["chicken","beef"])$("total-"+k).textContent=t("total")+": "+D.format((v[k]||0)*v[k+"Grams"]/100,lang)+" ₺";$("total-cag").textContent=t("total")+": "+D.format((v.cag||0)*v.cagShis,lang)+" ₺";$("total-iskender").textContent=t("total")+": "+D.format((v.iskender||0)*v.iskenderPortion,lang)+" ₺";$("preview").replaceChildren();if(!D.foods.every(f=>v[f.key]>0)){$("preview").textContent=t("price");return;}if(!v.selected.length){$("preview").textContent=t("choose");return;}D.convert(450,v).forEach((x,i)=>{if(i)$("preview").append(" · ");$("preview").append(D.icon(x.key,x),document.createTextNode(x.display));});}
   function updateRateFields(){for(const c of ["USD","EUR","GBP"]){const el=$(c.toLowerCase());if(el.dataset.edited!=="yes"){el.value=D.format(current.rates[c]||0,lang);el.dataset.edited="no";}}}
   function health(){
     const h=extraState.rateHealth||[],good=h.filter(x=>x.ok).length;
@@ -93,5 +105,5 @@
     $("refresh").disabled=false;if(api.runtime.lastError||!res?.ok){$("status").textContent=t("ratefail");return;}
     $("status").textContent=res.cached?t("fresh"):res.count+"/3 "+t("updated");api.storage.local.get({...D.defaults,...extra},data=>{current=D.normalize(data);extraState=data;updateRateFields();health();preview();});
   });});
-  api.storage.onChanged.addListener((c,a)=>{if(a!=="local")return;for(const [k,v] of Object.entries(c)){if(k in extra)extraState[k]=v.newValue??extra[k];if(k==="rates"||k==="rateDate")current[k]=v.newValue;}updateRateFields();health();});
+  api.storage.onChanged.addListener((c,a)=>{if(a!=="local")return;for(const [k,v] of Object.entries(c)){if(k in extra)extraState[k]=v.newValue??extra[k];if(k==="rates"||k==="rateDate")current[k]=v.newValue;}if(c.customFoods||c.selected){current=D.normalize({...current,...Object.fromEntries(Object.entries(c).map(([k,v])=>[k,v.newValue]))});grid.querySelectorAll("[name=food]").forEach(el=>el.checked=current.selected.includes(el.value));renderCustom();selectionUI();preview();}updateRateFields();health();});
 })();

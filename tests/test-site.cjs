@@ -1,0 +1,23 @@
+const assert=require("node:assert/strict");
+const d=require("../chromium/site.js");
+assert.equal(d.host("https://www.example.com/store?x=1"),"example.com");
+assert.equal(d.host("http://SHOP.Example.com./price"),"shop.example.com");
+assert.equal(d.host("chrome://settings"),"");
+assert.equal(d.host("file:///c:/test.html"),"");
+assert.equal(d.host("https://www.örnek.com:4020/"),"xn--rnek-4qa.com");
+assert.equal(d.host("https://constructor/"),"");
+assert.deepEqual(d.profile({}, "foo.com"),{enabled:true,mode:"auto",size:"normal"});
+let p=d.update({}, "https://www.example.com/", {enabled:false,mode:"hover",size:"large"});
+assert.deepEqual(p,{"example.com":{enabled:false,mode:"hover",size:"large"}});
+assert.deepEqual(d.profile(p, "www.EXAMPLE.com"),{enabled:false,mode:"hover",size:"large"});
+assert.deepEqual(d.profile(p, "shop.example.com"),d.DEFAULT);
+p=d.update(p,"foo.com",{mode:"hover",size:null});
+assert.equal(d.profile(p,"foo.com").size,"normal");
+assert.equal(d.profile(p,"foo.com").mode,"hover");
+p=d.update(p,"example.com",null);
+assert.deepEqual(d.profile(p,"example.com"),d.DEFAULT);
+assert.deepEqual(d.update(p,"foo.com",d.DEFAULT),{});
+assert.deepEqual(d.profile(JSON.parse('{"__proto__":{"enabled":false}}'), "__proto__"),d.DEFAULT);
+assert.deepEqual(d.profile({ "foo.com": {enabled:"false",mode:"evil",size:999}},"foo.com"),d.DEFAULT);
+console.log("16 site-profile helper assertions passed");
+

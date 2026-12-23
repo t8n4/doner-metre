@@ -1,0 +1,11 @@
+const D=require("../chromium/price.js"),assert=require("node:assert/strict");
+const custom={key:"custom-lahmacun",label:"Lahmacun",price:100,emoji:"🍕",image:"",rev:1};
+const s=D.normalize({customFoods:[custom,{key:"bad",label:"bad",price:1}],selected:["chicken","custom-lahmacun","bad"]});
+assert.equal(s.customFoods.length,1);assert.equal(s.selected.length,2);
+assert.equal(D.convert(550,s,"TRY",true)[1].display,"5,5");
+assert.equal(D.convert(550,s,"TRY",true)[1].label,"Lahmacun");
+assert.equal(D.convert(550,{...s,customFoods:[{...custom,price:50}]},"TRY")[1].display,"11");
+assert.equal(D.normalize({customFoods:[{...custom,image:"https://example.com"}]}).customFoods[0].image,"");
+assert.equal(D.normalize({customFoods:[{...custom,price:-1}]}).customFoods.length,0);
+assert.deepEqual(D.normalize({customFoods:[],selected:["custom-lahmacun"]}).selected,[]);
+console.log("8 custom food tests passed");

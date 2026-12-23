@@ -82,3 +82,6 @@ api.runtime.onMessage.addListener((m,sender,reply)=>{
   if(m?.type!=="doner-refresh-rates"||sender.id!==api.runtime.id)return false;
   refresh(true).then(reply,e=>reply({ok:false,reason:String(e.message||e)}));return true;
 });
+
+// Firefox loads actions.js as a separate background script.
+if(typeof importScripts==="function")importScripts("actions.js");

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.6.0
+- Custom foods with editable labels, unit prices, emoji and locally resized PNG images.
+- Convert selected prices from the browser context menu.
+- Per-site on/off, automatic or hover-only display and three badge sizes.
+- Local shareable PNG cards, download and clipboard copy controls.
+- Automated regression and integrated browser tests.
+
 ## 1.5.2
 - Prevent errors when dynamic price text is removed during page updates.
 - GitHub distribution with Chromium and Firefox packages.

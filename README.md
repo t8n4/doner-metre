@@ -2,16 +2,16 @@
 
 <img src="assets/banner.png" width="100%" alt="Döner Metre — Fiyatları yemeğe çevir" />
 
-[![Sürüm](https://img.shields.io/badge/sürüm-1.5.2-51754b?style=for-the-badge)](https://github.com/t8n4/doner-metre/releases/latest)
+[![Sürüm](https://img.shields.io/badge/sürüm-1.6.0-51754b?style=for-the-badge)](https://github.com/t8n4/doner-metre/releases/latest)
 [![Tarayıcı](https://img.shields.io/badge/Manifest-V3-444?style=for-the-badge)](#-kurulum)
 [![Dil](https://img.shields.io/badge/dil-TR%20%2F%20EN-ba8d54?style=for-the-badge)](#english)
-[![İndir](https://img.shields.io/badge/İNDİR-ZIP-268450?style=for-the-badge&logo=github)](https://github.com/t8n4/doner-metre/releases/latest/download/DonerMetre-v1.5.2.zip)
+[![İndir](https://img.shields.io/badge/İNDİR-ZIP-268450?style=for-the-badge&logo=github)](https://github.com/t8n4/doner-metre/releases/latest/download/DonerMetre-v1.6.0.zip)
 
 **Bir oyun, bir kulaklık, hatta bir koltuk... Kaç döner eder?**
 
 İnternetteki fiyatları sevdiğin yemeklerin karşılığına çeviren ücretsiz tarayıcı eklentisi.
 
-[📦 İndir](https://github.com/t8n4/doner-metre/releases/latest/download/DonerMetre-v1.5.2.zip) · [Kurulum](#-kurulum) · [Özellikler](#-özellikler) · [English](#english)
+[📦 İndir](https://github.com/t8n4/doner-metre/releases/latest/download/DonerMetre-v1.6.0.zip) · [Kurulum](#-kurulum) · [Özellikler](#-özellikler) · [English](#english)
 
 </div>
 
@@ -32,7 +32,24 @@ Bir web sayfasındaki TL veya desteklenen döviz fiyatını seçtiğin yemekleri
 | İskender | 0,5–2,5 porsiyon |
 | Cağ kebabı | 1–15 şiş |
 
-Aynı anda dört yemeğin tamamını seçebilirsin.
+Dört hazır yemeğin tamamını ve en fazla 12 özel yemeği aynı anda seçebilirsin.
+
+## 🆕 1.6.0 ile neler yeni?
+
+| Özellik | Nasıl kullanılır? |
+| :--- | :--- |
+| 🍕 **Özel yemek** | Eklenti panelinden **Özel yemek** düğmesine bas; isim, TL fiyatı, emoji ya da kendi görselini ekle. |
+| 🖱️ **Sağ tık dönüşümü** | Sayfadaki fiyatı veya sayı metnini seç, sağ tıkla ve **Seçili fiyatı Döner Metre ile dönüştür** komutunu seç. |
+| 🎛️ **Siteye özel ayarlar** | Her sitede **Bu siteye özel** menüsünden aç/kapat, otomatik/üzerine gel gösterimini ve boyutu belirle. |
+| 🖼️ **Paylaşım kartı** | Hesaplayıcıya fiyatı ve isteğe bağlı ürün adını yaz; PNG indir veya görseli panoya kopyala. |
+
+<img src="assets/manual.png" width="100%" alt="Manuel hesaplama ve paylaşım kartı" />
+
+<details>
+<summary><b>Özel yemek yönetimi</b></summary>
+<br />
+<img src="assets/custom-foods.png" width="100%" alt="Yemek adı, fiyat ve kişisel görsel ekleme" />
+</details>
 
 ## ✨ Özellikler
 
@@ -94,7 +111,7 @@ Türkçe ve İngilizce arayüz, farklı para birimlerinin desteği.
 
 ### Chromium tabanlı tarayıcılar
 
-1. **[En güncel ZIP dosyasını indir](https://github.com/t8n4/doner-metre/releases/latest/download/DonerMetre-v1.5.2.zip)** ve arşivi bir klasöre çıkart.
+1. **[En güncel ZIP dosyasını indir](https://github.com/t8n4/doner-metre/releases/latest/download/DonerMetre-v1.6.0.zip)** ve arşivi bir klasöre çıkart.
 2. Tarayıcında uzantılar sayfasını aç:
 
    | Tarayıcı | Adres |
@@ -147,6 +164,9 @@ Node.js ile hesaplama testlerini çalıştırabilirsin. Bağımlılık kurulumu 
 node tests/test-price.cjs
 node tests/test-food.cjs
 node tests/test-portions.cjs
+node tests/test-custom.cjs
+node tests/test-site.cjs
+node tests/test-actions.cjs
 ```
 
 Farklı siteler farklı biçimlerde fiyat gösterir. Eklenti görsel içindeki fiyatları, tarayıcının dahili sayfalarını veya bazı özel dinamik bileşenleri okuyamayabilir. Bir hata görürsen [Issues](https://github.com/t8n4/doner-metre/issues) bölümünde site adresi, tarayıcı sürümü ve mümkünse ekran görüntüsüyle bildirebilirsin.
@@ -162,13 +182,16 @@ Sayfa içeriği tarayıcıda işlenir. Tercihler ve kur önbelleği yerel olarak
 **Döner Metre** is a free browser extension that compares online prices with the cost of chicken döner, beef döner, İskender or cağ kebab.
 
 - Customize local food prices, weights, portions and skewer counts.
-- Select up to all four dishes at once.
+- Select all four built-in dishes and add up to 12 custom foods with an emoji or a local image.
+- Right-click selected prices to open the calculator.
+- Per-site enable/disable, hover/auto mode, and badge size.
+- Generate a shareable local PNG card or copy the image.
 - Automatic or manual exchange rates with three public data sources.
 - Live settings updates, Turkish and English interface.
 - Price overlay designed not to alter the website layout; hover when space is tight.
 - No account, ads or analytics; page contents are processed locally.
 
-**Install:** [download the ZIP](https://github.com/t8n4/doner-metre/releases/latest/download/DonerMetre-v1.5.2.zip), extract it, open your browser's extensions page, enable Developer mode and load the **Chromium** folder. For Firefox, use the temporary add-on instructions above; the build is unsigned.
+**Install:** [download the ZIP](https://github.com/t8n4/doner-metre/releases/latest/download/DonerMetre-v1.6.0.zip), extract it, open your browser's extensions page, enable Developer mode and load the **Chromium** folder. For Firefox, use the temporary add-on instructions above; the build is unsigned.
 
 Tested on Brave; the Chromium variant is designed for compatible Chromium-based browsers. Conversion results are estimates.
 
@@ -176,6 +199,6 @@ Tested on Brave; the Chromium variant is designed for compatible Chromium-based 
 
 **Fiyatları dönere çevirenlere afiyet olsun! 🌯**
 
-[⬇️ Download](https://github.com/t8n4/doner-metre/releases/latest/download/DonerMetre-v1.5.2.zip) · [🐛 Report a bug](https://github.com/t8n4/doner-metre/issues) · [📋 Changelog](CHANGELOG.md)
+[⬇️ Download](https://github.com/t8n4/doner-metre/releases/latest/download/DonerMetre-v1.6.0.zip) · [🐛 Report a bug](https://github.com/t8n4/doner-metre/issues) · [📋 Changelog](CHANGELOG.md)
 
 </div>

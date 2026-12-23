@@ -2,7 +2,7 @@
   "use strict";
   const defaultRates = {TRY:1,USD:51.417,EUR:55.051,GBP:65.776};
   const foods=[{key:"chicken",label:"Tavuk döner",en:"Chicken döner",portion:"100 g fiyatı",portionEn:"Price per 100 g"},{key:"beef",label:"Et döner",en:"Beef döner",portion:"100 g fiyatı",portionEn:"Price per 100 g"},{key:"iskender",label:"İskender",en:"İskender kebab",portion:"1 porsiyon fiyatı",portionEn:"Price per serving"},{key:"cag",label:"Cağ kebabı",en:"Cağ kebab",portion:"1 şiş fiyatı",portionEn:"Price per skewer"}];
-  const defaults = { enabled:true, mode:"both", lang:"tr", selected:null, chicken:200, beef:350, iskender:650, cag:310, cagShis:2, iskenderPortion:1, chickenGrams:100, beefGrams:100, rates:defaultRates, rateDate:"", autoRates:true };
+  const defaults = { enabled:true, mode:"both", lang:"tr", selected:null, chicken:200, beef:350, iskender:650, cag:310, cagShis:2, iskenderPortion:1, chickenGrams:100, beefGrams:100, rates:defaultRates, rateDate:"", autoRates:true, customFoods:[], siteProfiles:{} };
   const amount = "(?:\\d{1,3}(?:[.\\u00a0\\u202f ]\\d{3})+(?:,\\d{1,2})?|\\d{1,3}(?:,\\d{3})+(?:\\.\\d{1,2})?|\\d+(?:[,.]\\d{1,2})?)";
   const codes = "TRY|TL|USD|EUR|GBP|CAD|AUD|NZD|CHF|JPY|CNY|HKD|SGD|SEK|NOK|DKK|PLN|RUB|INR|KRW|BRL|MXN|SAR|AED|ZAR|HUF|CZK|RON|BGN|IDR|THB|MYR|PHP|VND|TWD|ILS|EGP|UAH|ARS|CLP|COP|PEN|KZT|PKR";
   const symbols = "US\\$|CA\\$|C\\$|AU\\$|A\\$|NZ\\$|HK\\$|S\\$|R\\$|₺|\\$|€|£|¥|₹|₽|₩|₪";
@@ -22,6 +22,15 @@
   function find(text) {
     return Array.from(String(text).matchAll(pattern),m=>({text:m[0],value:number(m[2]||m[4]),currency:code(m[3]||m[1]||m[5]),index:m.index})).filter(x=>x.value!==null);
   }
+  function sanitizeFood(value) {
+    if(!value||typeof value.key!=="string"||!/^custom-[a-z0-9-]{1,60}$/.test(value.key))return null;
+    const label=String(value.label||"").trim().slice(0,48),price=Number(value.price);
+    if(!label||!Number.isFinite(price)||price<=0||price>1e9)return null;
+    const emoji=Array.from(String(value.emoji||"🍽️").trim()).slice(0,8).join("")||"🍽️";
+    const image=typeof value.image==="string"&&value.image.length<=40960&&/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(value.image)?value.image:"";
+    return {key:value.key,label,en:label,price,emoji,image,rev:Number.isFinite(Number(value.rev))?Number(value.rev):0,custom:true};
+  }
+  function availableFoods(settings={}){return [...foods,...(settings.customFoods||[])];}
   function normalize(value={}) {
     const settings={...defaults,...value};
     for(const {key} of foods){const v=Number(settings[key]);settings[key]=Number.isFinite(v)&&v>0?v:defaults[key];}
@@ -32,7 +41,8 @@
     settings.iskenderPortion=Math.min(2.5,Math.max(0.5,Math.round((Number(settings.iskenderPortion)||1)*2)/2));
     settings.enabled=settings.enabled!==false;settings.lang=settings.lang==="en"?"en":"tr";
     if(!["chicken","beef","both"].includes(settings.mode))settings.mode="both";
-    const validKeys=new Set(foods.map(f=>f.key));
+    settings.customFoods=Array.isArray(settings.customFoods)?Array.from(new Map(settings.customFoods.map(sanitizeFood).filter(Boolean).slice(0,12).map(f=>[f.key,f])).values()):[];
+    const validKeys=new Set(availableFoods(settings).map(f=>f.key));
     settings.selected=Array.isArray(settings.selected)?[...new Set(settings.selected.filter(k=>validKeys.has(k)))]:settings.mode==="both"?["chicken","beef"]:[settings.mode];
     return settings;
   }
@@ -42,20 +52,26 @@
     if(!alreadyNormalized)settings=normalize(settings);
     const rate=settings.rates[currency];
     if(!(rate>0))return [];
-    return settings.selected.map(key=>foods.find(t=>t.key===key)).filter(Boolean).map(t=>{
-      const multiplier=t.key==="cag"?settings.cagShis:t.key==="iskender"?settings.iskenderPortion:settings[t.key+"Grams"]/100;
-      const value=price*rate/(settings[t.key]*multiplier);
+    return settings.selected.map(key=>availableFoods(settings).find(t=>t.key===key)).filter(Boolean).map(t=>{
+      const multiplier=t.custom?1:t.key==="cag"?settings.cagShis:t.key==="iskender"?settings.iskenderPortion:settings[t.key+"Grams"]/100;
+      const value=price*rate/((t.custom?t.price:settings[t.key])*multiplier);
       const en=settings.lang==="en";
-      const unit=t.key==="cag"?format(multiplier,settings.lang)+(en?" skewers":" şiş"):t.key==="iskender"?format(multiplier,settings.lang)+(en?" serving":" porsiyon"):format(settings[t.key+"Grams"],settings.lang)+" g";
+      const unit=t.custom?"":t.key==="cag"?format(multiplier,settings.lang)+(en?" skewers":" şiş"):t.key==="iskender"?format(multiplier,settings.lang)+(en?" serving":" porsiyon"):format(settings[t.key+"Grams"],settings.lang)+" g";
       const label=(en?t.en:t.label)+(unit?" ("+unit+")":"");
       return {...t,label,unit,multiplier,value,display:value>0&&value<0.005?(settings.lang==="en"?"<0.01":"<0,01"):format(value,settings.lang)};
     });
   }
   // Two original vector döner spits, drawn locally; no external image requests.
-  function icon(type) {
+  function icon(type,food) {
     const ns="http://www.w3.org/2000/svg";
     const svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 32 32");svg.setAttribute("class","doner-icon");svg.setAttribute("aria-hidden","true");
-    const add=(tag,attrs)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);svg.appendChild(n);};
+    const add=(tag,attrs)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);svg.appendChild(n);return n;};
+    if(type.startsWith("custom-")){
+      const data=sanitizeFood(food)||{emoji:"🍽️",image:""};
+      const t=add("text",{x:16,y:24,"text-anchor":"middle","font-size":25});t.textContent=data.emoji;
+      if(data.image){const im=add("image",{x:0,y:0,width:32,height:32});im.setAttribute("href",data.image);}
+      return svg;
+    }
     if(type==="iskender"){
       add("ellipse",{cx:16,cy:20,rx:14,ry:10,fill:"#f4f1e7",stroke:"#9f9a8c","stroke-width":1.3});
       add("ellipse",{cx:16,cy:19,rx:11.3,ry:7.5,fill:"#dca66d"});
@@ -91,6 +107,6 @@
     add("path",{d:"M8 29h16",stroke:"#82766a","stroke-width":2,"stroke-linecap":"round"});
     return svg;
   }
-  root.DonerMetre={defaults,foods,defaultRates,find,number,normalize,convert,formatter,format,currencyHint,icon};
+  root.DonerMetre={defaults,foods,availableFoods,sanitizeFood,defaultRates,find,number,normalize,convert,formatter,format,currencyHint,icon};
   if(typeof module!=="undefined")module.exports=root.DonerMetre;
 })(globalThis);

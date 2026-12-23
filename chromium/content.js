@@ -3,6 +3,7 @@
   const api=globalThis.chrome||globalThis.browser;
   const {find,convert,normalize,defaults,currencyHint,icon}=globalThis.DonerMetre;
   const MARK="[data-doner-metre]";
+  const siteFor=cfg=>globalThis.DonerSites.profile(cfg.siteProfiles,location.hostname);
   const EXCLUDE="script,style,noscript,textarea,input,select,option,button,code,pre,svg,canvas,[contenteditable]:not([contenteditable='false']),[role='textbox'],[hidden],.discount_aria_label,.sr-only,.visually-hidden,.screen-reader-text,"+MARK;
   const isSteam=location.hostname==="steampowered.com"||location.hostname.endsWith(".steampowered.com");
   const oldPrice=/(?:^|[-_\s])(?:(?:old|original|compare|crossed|strike|was|before|rrp|msrp|previous)[-_\s]?price|price[-_\s]?(?:old|original|compare|crossed|strike|was|before|rrp|msrp|previous)|strikethrough|compareatprice|discount[-_]?amount|savings[-_]?amount|you[-_]?save)(?:[-_\s]|$)/i;
@@ -13,6 +14,8 @@
     }return false;
   }
   let settings=normalize(defaults),ready=false,job=null,scheduled=false,debounce=null,needsFull=false,paintDirty=false,repaintIterator=null;
+  let site=siteFor(settings);
+  const active=()=>settings.enabled&&site.enabled;
   const tags=new Map(),dirty=new Set();
   // All rendered indicators live outside the site's content tree, with zero layout footprint.
   const portal=document.createElement("div");portal.setAttribute("data-doner-metre-portal","");
@@ -46,19 +49,19 @@
     }
     return true;
   }
-  function requestLayout(){if(layoutTimer!==null||document.hidden||!settings.enabled)return;layoutTimer=setTimeout(()=>{layoutTimer=null;requestAnimationFrame(layout);},65);}
+  function requestLayout(){if(layoutTimer!==null||document.hidden||!active())return;layoutTimer=setTimeout(()=>{layoutTimer=null;requestAnimationFrame(layout);},65);}
   function layout(){
-    if(document.hidden||!settings.enabled)return;
+    if(document.hidden||!active())return;
     const occupied=[];
     for(const el of visible){
       const t=tags.get(el);if(!t||!el.isConnected)continue;
       setVisible(t.tag,false);
-      if(t.isOld||el===hoverEl)continue;
+      if(t.isOld||el===hoverEl||site.mode==="hover")continue;
       const r=priceRect(el);
       if(r.right<0||r.left>innerWidth||r.bottom<0||r.top>innerHeight)continue;
       const hit=document.elementFromPoint(Math.max(1,Math.min(innerWidth-1,(r.left+r.right)/2)),Math.max(1,Math.min(innerHeight-1,(r.top+r.bottom)/2)));
       if(!hit||!(hit===el||el.contains(hit)||hit.contains(el)))continue;
-      const w=t.tag.offsetWidth,h=t.tag.offsetHeight;if(!w||!h)continue;
+      const w=t.tag.offsetWidth,h=t.tag.offsetHeight,row=t.tag.shadowRoot.querySelector(".row");if(!w||!h||row.scrollWidth>row.clientWidth+1)continue;
       const candidates=[[r.left,r.bottom+2],[r.right-w,r.bottom+2],[r.right+4,r.top+(r.height-h)/2],[r.left-w-4,r.top+(r.height-h)/2]];
       for(const [x,y] of candidates){
         const b={left:x,right:x+w,top:y,bottom:y+h};
@@ -85,12 +88,12 @@
     return [t];
   }
   function renderHover(el){
-    const t=tags.get(el);if(!t||!el.isConnected||!settings.enabled||!visible.has(el)){hideHover();return;}
+    const t=tags.get(el);if(!t||!el.isConnected||!active()||!visible.has(el)){hideHover();return;}
     if(!hoverCard){hoverCard=document.createElement("span");hoverCard.dataset.donerMetreHover="1";hoverCard.style.cssText=hostStyle;hoverCard.attachShadow({mode:"open"});portal.append(hoverCard);}
     const pair=comparison(el,t), signature=pair.map(x=>x.signature).join("|");
     if(hoverCard.dataset.signature!==signature){
       hoverCard.dataset.signature=signature;const sr=hoverCard.shadowRoot;const base=t.tag.shadowRoot.querySelector("style").cloneNode(true);
-      const style=document.createElement("style");style.textContent=".panel{display:grid;gap:3px;padding:4px;background:#fffdf8;border:1px solid #d9d6cf;border-radius:5px;box-shadow:0 3px 12px #0003;color:#332b21;font:600 12px system-ui}.line{display:flex;align-items:center;gap:5px}.line .row{padding:0;border:0;font-size:14px}.line svg{width:20px;height:20px}.caption{min-width:38px}@media(prefers-color-scheme:dark){.panel{background:#252525;color:#f5f1e7;border-color:#4b4b4b}}";
+      const style=document.createElement("style");style.textContent=".panel{display:grid;gap:3px;padding:4px;background:#fffdf8;border:1px solid #d9d6cf;border-radius:5px;box-shadow:0 3px 12px #0003;color:#332b21;font:600 12px system-ui}.line{display:flex;align-items:center;gap:5px}.line .row{padding:0;border:0;font-size:"+(site.size==="large"?17:site.size==="small"?12:14)+"px;flex-wrap:wrap;white-space:normal;overflow:visible}.line{min-width:0}.panel{max-width:min(520px,calc(100vw - 10px))}.line svg{width:"+(site.size==="large"?24:site.size==="small"?17:20)+"px;height:"+(site.size==="large"?24:site.size==="small"?17:20)+"px}.caption{min-width:38px}@media(prefers-color-scheme:dark){.panel{background:#252525;color:#f5f1e7;border-color:#4b4b4b}}";
       const panel=document.createElement("div");panel.className="panel";
       for(const o of pair){const line=document.createElement("div");line.className="line";
         if(pair.length===2){const label=document.createElement("span");label.className="caption";label.textContent=o.isOld?(settings.lang==="en"?"Before":"Önce"):(settings.lang==="en"?"Now":"Şimdi");line.append(label);}
@@ -102,7 +105,7 @@
     setVisible(hoverCard,true);
   }
   document.addEventListener("pointerover",e=>{
-    if(!settings.enabled)return;
+    if(!active())return;
     let el=e.target;while(el&&el!==document.body&&!tags.has(el))el=el.parentElement;
     if(!tags.has(el))el=null;
     if(el===hoverEl)return;hoverEl=el;hideHover();requestLayout();
@@ -151,12 +154,12 @@
     }
   }
   function paint(el,hits){
-    if(!el.isConnected||!settings.enabled)return;
+    if(!el.isConnected||!active())return;
     const converted=hits.map(h=>({hit:h,parts:convert(h.value,settings,h.currency,true)})).filter(x=>x.parts.length);
     const old=tags.get(el);
     if(converted.length!==1){removeTag(el);return;}
     const isOld=obsolete(el);
-    const signature=String(isOld)+JSON.stringify(converted.map(({hit,parts})=>[hit.text,hit.currency,parts.map(p=>[p.key,p.display,p.label])]));
+    const signature=String(isOld)+site.size+JSON.stringify(converted.map(({hit,parts})=>[hit.text,hit.currency,parts.map(p=>[p.key,p.display,p.label,p.emoji,p.rev])]));
     const title=hits.some(h=>h.currency!=="TRY")?(settings.rateDate?(settings.lang==="en"?"Reference rate: ":"Yaklaşık kur: ")+settings.rateDate:(settings.lang==="en"?"Estimated initial rate":"Yaklaşık başlangıç kuru")):(settings.lang==="en"?"Döner Meter":"Döner Metre");
     if(old?.signature===signature&&old.tag.isConnected){old.hits=hits;return;}
     const tag=old?.tag||document.createElement("span");tag.className="doner-metre-tag";tag.dataset.donerMetre="1";tag.dataset.price=hits[0].text;tag.dataset.old=String(isOld);
@@ -168,9 +171,9 @@
     const css=document.createElement("style");
     css.textContent=`
       :host{all:initial}
-      .row{box-sizing:border-box;display:inline-flex;align-items:center;gap:5px;padding:1px 4px;border:1px solid #d9d6cf;border-radius:4px;background:#fffdf8;color:#332b21;font:600 12px/1.25 system-ui,sans-serif;white-space:nowrap;max-width:100%;overflow:hidden;vertical-align:middle}
+      .row{box-sizing:border-box;display:inline-flex;align-items:center;gap:5px;padding:1px 4px;border:1px solid #d9d6cf;border-radius:4px;background:#fffdf8;color:#332b21;font:600 ${site.size==="large"?15:site.size==="small"?10:12}px/1.25 system-ui,sans-serif;white-space:nowrap;max-width:100%;overflow:hidden;vertical-align:middle}
       .part{display:inline-flex;gap:2px;align-items:center;font:inherit;color:inherit;white-space:nowrap}
-      svg{display:block;width:17px;height:17px;flex:none}
+      svg{display:block;width:${site.size==="large"?21:site.size==="small"?14:17}px;height:${site.size==="large"?21:site.size==="small"?14:17}px;flex:none}
       @media(prefers-color-scheme:dark){.row{background:#252525;border-color:#4b4b4b;color:#f5f1e7}}
     `;
     const row=document.createElement("span");row.className="row";
@@ -180,7 +183,7 @@
     if(!compact.length){removeTag(el);return;}
     for(const p of compact){
       const part=document.createElement("span");part.className="part";part.title=p.label;
-      part.append(icon(p.key),document.createTextNode(p.display));
+      part.append(icon(p.key,p),document.createTextNode(p.display));
       row.append(part);
     }
     shadow.replaceChildren(css,row);
@@ -222,17 +225,17 @@
     }
   }
   function schedule(){
-    if(!ready||!settings.enabled||document.hidden||scheduled||debounce!==null)return;
+    if(!ready||!active()||document.hidden||scheduled||debounce!==null)return;
     debounce=setTimeout(()=>{debounce=null;kick();},240);
   }
   function kick(){
-    if(scheduled||!ready||!settings.enabled||document.hidden)return;
+    if(scheduled||!ready||!active()||document.hidden)return;
     scheduled=true;
     if(window.requestIdleCallback)requestIdleCallback(step,{timeout:800});else setTimeout(()=>step({timeRemaining:()=>5}),20);
   }
   function step(deadline){
     scheduled=false;
-    if(!ready||!settings.enabled||document.hidden)return;
+    if(!ready||!active()||document.hidden)return;
     const end=performance.now()+7;
     const hasTime=()=>performance.now()<end&&(deadline.didTimeout||deadline.timeRemaining()>1);
     if(paintDirty){paintDirty=false;repaintIterator=tags.entries();}
@@ -262,7 +265,7 @@
   }
   function parentScope(el){return el?.parentElement&&el.parentElement!==document.body?el.parentElement:el;}
   const observer=new MutationObserver(records=>{
-    if(!settings.enabled)return;
+    if(!active())return;
     let touched=false;
     for(const m of records){
       if(own(m.target))continue;
@@ -287,17 +290,18 @@
   function full(){job=null;dirty.clear();enqueue(document.body);schedule();}
   document.addEventListener("visibilitychange",()=>{if(!document.hidden){requestLayout();if(needsFull){needsFull=false;full();}else kick();}});
   api.storage.local.get(defaults,v=>{
-    settings=normalize(v);ready=true;
-    if(document.body){observer.observe(document.body,{subtree:true,childList:true,characterData:true,characterDataOldValue:true,attributes:true,attributeOldValue:true,attributeFilter:["hidden","aria-hidden","class","style"]});if(settings.enabled)full();}
+    settings=normalize(v);site=siteFor(settings);ready=true;
+    if(document.body){observer.observe(document.body,{subtree:true,childList:true,characterData:true,characterDataOldValue:true,attributes:true,attributeOldValue:true,attributeFilter:["hidden","aria-hidden","class","style"]});if(active())full();}
   });
   api.storage.onChanged.addListener((changes,area)=>{
     if(area!=="local")return;
-    const keys=["enabled","mode","lang","selected","chicken","beef","iskender","cag","cagShis","iskenderPortion","chickenGrams","beefGrams","rates","rateDate"];if(!keys.some(k=>k in changes))return;
-    const previous=settings.enabled,oldRates=settings.rates,previousCount=settings.selected.length;
+    const keys=["enabled","mode","lang","selected","chicken","beef","iskender","cag","cagShis","iskenderPortion","chickenGrams","beefGrams","rates","rateDate","customFoods","siteProfiles"];if(!keys.some(k=>k in changes))return;
+    const previous=active(),oldRates=settings.rates,previousCount=settings.selected.length,oldSite=site;
     for(const k of keys)if(k in changes)settings[k]=changes[k].newValue??defaults[k];
-    settings=normalize(settings);
-    if(!settings.enabled){clear();return;}
+    settings=normalize(settings);site=siteFor(settings);
+    if(!active()){clear();return;}
     if(!previous||(!previousCount&&settings.selected.length)||changes.rates&&Object.keys(settings.rates).some(k=>!(k in oldRates))){full();return;}
-    if(changes.rates||changes.rateDate||changes.chicken||changes.beef||changes.iskender||changes.cag||changes.cagShis||changes.iskenderPortion||changes.chickenGrams||changes.beefGrams||changes.selected||changes.lang||changes.mode){paintDirty=true;if(document.hidden)needsFull=true;else schedule();}
+    if(changes.siteProfiles&&site.mode!==oldSite.mode)requestLayout();
+    if(changes.customFoods||site.size!==oldSite.size||changes.rates||changes.rateDate||changes.chicken||changes.beef||changes.iskender||changes.cag||changes.cagShis||changes.iskenderPortion||changes.chickenGrams||changes.beefGrams||changes.selected||changes.lang||changes.mode){paintDirty=true;if(document.hidden)needsFull=true;else schedule();}
   });
 })();

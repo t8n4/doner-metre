@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Döner Metre · Dönüştür</title>
+<link rel="icon" href="icons/icon32.png">
+<link rel="stylesheet" href="manual.css">
+<script src="price.js" defer></script>
+<script src="manual.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="icons/icon48.png" alt=""><div><b>Döner Metre</b><small data-i18n="subbrand">Fiyatı yemeğe çevir.</small></div></div>
+  <label class="language"><span class="sr-only" data-i18n="language">Dil</span><select id="language"><option value="tr">TR</option><option value="en">EN</option></select></label>
+</header>
+<main>
+  <div class="intro">
+    <p class="eyebrow" data-i18n="eyebrow">MANUEL DÖNÜŞTÜRÜCÜ</p>
+    <h1 data-i18n="title">Bu fiyat kaç yemek eder?</h1>
+    <p data-i18n="intro">Fiyatı gir, karşılığını hesapla ve kendi paylaşım kartını oluştur.</p>
+  </div>
+  <div class="workspace">
+    <section class="panel" aria-labelledby="convert-heading">
+      <h2 id="convert-heading" data-i18n="inputs">Fiyat bilgileri</h2>
+      <p id="selection-note" class="selection-note" hidden></p>
+      <div class="price-fields">
+        <label><span data-i18n="amount">Tutar</span><input id="amount" type="text" inputmode="decimal" value="" autocomplete="off" placeholder="1.500" maxlength="32"></label>
+        <label><span data-i18n="currency">Para birimi</span><select id="currency"><option value="TRY">TRY · ₺</option></select></label>
+      </div>
+      <label class="product"><span data-i18n="product">Ürün adı (isteğe bağlı)</span><input id="product" maxlength="80" autocomplete="off" data-placeholder="productExample" placeholder="Örneğin: Oyun konsolu"></label>
+      <p class="hint" data-i18n="settingsHint">Yemek fiyatları, gramajlar ve kurlar eklenti ayarlarından alınır.</p>
+      <h2 class="results-title" data-i18n="results">Yemek karşılığı</h2>
+      <p id="error" class="status" role="status" aria-live="polite" hidden></p>
+      <div id="results" class="results" aria-live="polite"></div>
+    </section>
+    <section class="panel preview-panel" aria-labelledby="card-heading">
+      <div class="card-heading"><div><p class="eyebrow" data-i18n="cardEyebrow">PAYLAŞ</p><h2 id="card-heading" data-i18n="cardTitle">Paylaşım kartı</h2></div><span class="pill">PNG</span></div>
+      <div class="canvas-frame"><canvas id="card" aria-label="Döner Metre paylaşım kartı" hidden></canvas><div id="canvas-empty" class="canvas-empty" data-i18n="emptyCard">Geçerli bir fiyat girince kart burada oluşur.</div></div>
+      <div class="buttons"><button id="download" type="button" disabled data-i18n="download">PNG indir</button><button id="copy" class="secondary" type="button" disabled data-i18n="copy">Görseli kopyala</button></div>
+      <p id="card-status" role="status" aria-live="polite" class="hint"></p>
+    </section>
+  </div>
+  <footer data-i18n="footer">Kart tamamen cihazında oluşturulur. Sonuçlar yaklaşık değerlerdir.</footer>
+</main>
+</body>
+</html>
