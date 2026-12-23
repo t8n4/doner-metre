@@ -7,7 +7,7 @@
 [![Release](https://img.shields.io/github/v/release/t8n4/doner-metre?style=for-the-badge&color=51754b)](https://github.com/t8n4/doner-metre/releases/latest)
 [![Browser](https://img.shields.io/badge/Manifest-V3-444?style=for-the-badge)](#installation)
 [![Language](https://img.shields.io/badge/Language-TR%20%2F%20EN-ba8d54?style=for-the-badge)](README.md)
-[![Download](https://img.shields.io/badge/ZIP-Download-268450?style=for-the-badge&logo=github)](https://github.com/t8n4/doner-metre/releases/download/v1.7.1/DonerMetre-v1.7.1.zip)
+[![Download](https://img.shields.io/badge/ZIP-Download-268450?style=for-the-badge&logo=github)](https://github.com/t8n4/doner-metre/releases/download/v1.7.2/DonerMetre-v1.7.2.zip)
 
 **A game, a pair of headphones, even a sofa... How many kebabs is that?**
 
@@ -15,7 +15,7 @@ A free, ad-free, lightweight browser extension that compares online prices with 
 
 <sub>Turkish and English · Local calculations · Three display modes</sub>
 
-[📦 Download](https://github.com/t8n4/doner-metre/releases/download/v1.7.1/DonerMetre-v1.7.1.zip) · [Installation](#installation) · [Features](#features) · [Türkçe](README.md)
+[📦 Download](https://github.com/t8n4/doner-metre/releases/download/v1.7.2/DonerMetre-v1.7.2.zip) · [Installation](#installation) · [Features](#features) · [Türkçe](README.md)
 
 </div>
 
@@ -24,7 +24,7 @@ A free, ad-free, lightweight browser extension that compares online prices with 
 > [!TIP]
 > **Installing for the first time?** Do not drag the ZIP into your browser. Extract it, then load the **Chromium folder** as an unpacked extension. [Jump to the illustrated installation guide.](#installation)
 
-> This README describes the complete **v1.7.1** release. For earlier releases, see the [CHANGELOG](CHANGELOG.md).
+> This README describes the complete **v1.7.2** release. For earlier releases, see the [CHANGELOG](CHANGELOG.md).
 
 ## Contents
 
@@ -53,9 +53,9 @@ Compare TRY and supported foreign-currency prices with the cost of your selected
 
 Select all four built-in foods and up to 12 custom foods at the same time.
 
-## 🆕 Current release v1.7.1 — Redesigned calculator and three display modes
+## 🆕 Current release v1.7.2 — Consistent interface and three display modes
 
-The Calculator/Card page has been redesigned. Manual conversion, PNG share cards and adding items to your basket are all available from the same place.
+Calculator/Card, Custom Foods and Döner Basket now share the same clean interface. Light and dark themes use readable typography, thin dividers and responsive layouts. Manual conversion, PNG share cards, custom food management and adding items to the basket retain their existing functionality.
 
 | Display mode | What it shows |
 | :--- | :--- |
@@ -68,6 +68,8 @@ The Calculator/Card page has been redesigned. Manual conversion, PNG share cards
 Display settings update on open pages without a reload. When space is limited, or on protected areas such as payment and balance fields, the original price takes priority.
 
 ## 🧺 Döner Basket and shopping comparison
+
+The redesigned basket lets you edit items and compare prices in different currencies in one total.
 
 | Feature | How to use it |
 | :--- | :--- |
@@ -86,6 +88,8 @@ Display settings update on open pages without a reload. When space is limited, o
 > The basket is only a comparison list; it does not send orders to a merchant. Döner Mode does not alter a store's real price. The original amount remains available on hover, and unsafe or narrow layouts retain the original price.
 
 ## 🧩 Custom foods, calculator and sharing
+
+Custom food management uses the same clean light and dark design as Calculator/Card. Use the Active checkbox to enable or disable a food directly and the TR/EN selector to change the page language.
 
 | Feature | How to use it |
 | :--- | :--- |
@@ -175,7 +179,7 @@ Turkish and English interfaces and support for multiple currencies.
 <div align="center">
 
 [![Latest release](https://img.shields.io/badge/GitHub-Releases-238636?style=for-the-badge&logo=github)](https://github.com/t8n4/doner-metre/releases/latest)
-[![v1.7.1 ZIP](https://img.shields.io/badge/v1.7.1-ZIP_File-BA8D54?style=for-the-badge)](https://github.com/t8n4/doner-metre/releases/download/v1.7.1/DonerMetre-v1.7.1.zip)
+[![v1.7.2 ZIP](https://img.shields.io/badge/v1.7.2-ZIP_File-BA8D54?style=for-the-badge)](https://github.com/t8n4/doner-metre/releases/download/v1.7.2/DonerMetre-v1.7.2.zip)
 
 <img src="assets/install-guide-en.svg" width="100%" alt="Download ZIP, extract, enable developer mode and load the Chromium folder" />
 
@@ -186,12 +190,12 @@ Turkish and English interfaces and support for multiple currencies.
 
 ### 1. Download and extract the ZIP
 
-1. Open [Releases](https://github.com/t8n4/doner-metre/releases/latest). In **Assets**, download `DonerMetre-v1.7.1.zip`, not GitHub's automatically generated `Source code (zip)`.
+1. Open [Releases](https://github.com/t8n4/doner-metre/releases/latest). In **Assets**, download `DonerMetre-v1.7.2.zip`, not GitHub's automatically generated `Source code (zip)`.
 2. In Windows, open Downloads, right-click the ZIP, choose **Extract All…**, then **Extract**. On macOS, double-click the archive to extract it.
 3. Extract to a folder you can keep permanently, such as Documents/DonerMetre. The extracted structure looks like this:
 
 ```text
-DonerMetre-v1.7.1/
+DonerMetre-v1.7.2/
 ├── Chromium/           ← Chrome, Brave, Edge, Opera, Vivaldi
 │   ├── manifest.json   ← Must be inside the selected folder
 │   ├── popup.html

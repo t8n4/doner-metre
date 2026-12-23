@@ -7,7 +7,7 @@
 [![Sürüm](https://img.shields.io/github/v/release/t8n4/doner-metre?style=for-the-badge&color=51754b&label=s%C3%BCr%C3%BCm)](https://github.com/t8n4/doner-metre/releases/latest)
 [![Tarayıcı](https://img.shields.io/badge/Manifest-V3-444?style=for-the-badge)](#kurulum)
 [![Dil](https://img.shields.io/badge/Dil-TR%20%2F%20EN-ba8d54?style=for-the-badge)](README.en.md)
-[![İndir](https://img.shields.io/badge/ZIP-%C4%B0ndir-268450?style=for-the-badge&logo=github)](https://github.com/t8n4/doner-metre/releases/download/v1.7.1/DonerMetre-v1.7.1.zip)
+[![İndir](https://img.shields.io/badge/ZIP-%C4%B0ndir-268450?style=for-the-badge&logo=github)](https://github.com/t8n4/doner-metre/releases/download/v1.7.2/DonerMetre-v1.7.2.zip)
 
 **Bir oyun, bir kulaklık, hatta bir koltuk... Kaç döner eder?**
 
@@ -15,7 +15,7 @@
 
 <sub>Türkçe ve İngilizce · Yerel hesaplama · Üç görünüm modu</sub>
 
-[📦 İndir](https://github.com/t8n4/doner-metre/releases/download/v1.7.1/DonerMetre-v1.7.1.zip) · [Kurulum](#kurulum) · [Özellikler](#ozellikler) · [English](README.en.md)
+[📦 İndir](https://github.com/t8n4/doner-metre/releases/download/v1.7.2/DonerMetre-v1.7.2.zip) · [Kurulum](#kurulum) · [Özellikler](#ozellikler) · [English](README.en.md)
 
 </div>
 
@@ -24,7 +24,7 @@
 > [!TIP]
 > **İlk defa mı kuruyorsun?** ZIP dosyasını tarayıcıya sürükleme! Önce dosyaları bir klasöre ayıkla, sonra **Chromium** klasörünü paketlenmemiş uzantı olarak yükle. [Resimli kurulum rehberine atla.](#kurulum)
 
-> Bu README, **v1.7.1** sürümünün tamamını anlatır. Önceki sürümlerin geçmişi [CHANGELOG](CHANGELOG.md) dosyasındadır.
+> Bu README, **v1.7.2** sürümünün tamamını anlatır. Önceki sürümlerin geçmişi [CHANGELOG](CHANGELOG.md) dosyasındadır.
 
 ## İçindekiler
 
@@ -53,9 +53,9 @@ Bir web sayfasındaki TL veya desteklenen döviz fiyatını seçtiğin yemekleri
 
 Dört hazır yemeğin tamamını ve en fazla 12 özel yemeği aynı anda seçebilirsin.
 
-## 🆕 Güncel sürüm v1.7.1 — Yeni hesaplayıcı ve üç görünüm modu
+## 🆕 Güncel sürüm v1.7.2 — Birleşik arayüz tasarımı ve üç görünüm modu
 
-Hesapla/Kart sayfası yeniden tasarlandı; manuel hesaplama, PNG paylaşım kartı ve sepete aktarma aynı yerden kullanılabiliyor.
+Hesapla/Kart, Özel Yemek ve Döner Sepeti sayfaları aynı sade arayüz tasarımını kullanır. Açık ve koyu temada okunaklı, ince ayırıcılı düzen ve dar ekranlara uyumlu yerleşim sunar. Manuel hesaplama, PNG paylaşım kartı, özel yemek yönetimi ve sepete aktarma işlevleri korunur.
 
 | Görünüm | Ne gösterir? |
 | :--- | :--- |
@@ -68,6 +68,8 @@ Hesapla/Kart sayfası yeniden tasarlandı; manuel hesaplama, PNG paylaşım kart
 Görünüm değişiklikleri açık sayfalarda anlık uygulanır. Sığmayan alanlarda, ödeme ve bakiye gibi hassas bölümlerde orijinal fiyatı korumaya öncelik verilir.
 
 ## 🧺 Döner Sepeti ve alışveriş karşılaştırması
+
+Yenilenen sepet ekranında ürünleri düzenleyip farklı para birimlerindeki fiyatları tek bir toplamda karşılaştırabilirsin.
 
 | Özellik | Nasıl kullanılır? |
 | :--- | :--- |
@@ -86,6 +88,8 @@ Görünüm değişiklikleri açık sayfalarda anlık uygulanır. Sığmayan alan
 > Döner Sepeti yalnızca karşılaştırma listesi; bir mağazaya sipariş iletmez. Döner Modu da mağazanın gerçek fiyatını değiştirmez. Gerçek tutar güvende kalır; fiyatın üzerine gelerek görebilirsin. Dar veya uygun olmayan alanlarda ve yalnızca üzerine gelme modundaki sitelerde orijinal fiyat korunur.
 
 ## 🧩 Özel yemekler, hesaplayıcı ve paylaşım
+
+Özel yemek yönetimi de Hesapla/Kart ile aynı sade açık/koyu tasarımı kullanır. Aktif kutusundan yemekleri doğrudan etkinleştirip devre dışı bırakabilir, sayfanın dilini TR/EN olarak seçebilirsin.
 
 | Özellik | Nasıl kullanılır? |
 | :--- | :--- |
@@ -175,7 +179,7 @@ Türkçe ve İngilizce arayüz, farklı para birimlerinin desteği.
 <div align="center">
 
 [![Güncel sürüm](https://img.shields.io/badge/GitHub-Releases-238636?style=for-the-badge&logo=github)](https://github.com/t8n4/doner-metre/releases/latest)
-[![v1.7.1 ZIP](https://img.shields.io/badge/v1.7.1-ZIP_Dosyası-BA8D54?style=for-the-badge)](https://github.com/t8n4/doner-metre/releases/download/v1.7.1/DonerMetre-v1.7.1.zip)
+[![v1.7.2 ZIP](https://img.shields.io/badge/v1.7.2-ZIP_Dosyası-BA8D54?style=for-the-badge)](https://github.com/t8n4/doner-metre/releases/download/v1.7.2/DonerMetre-v1.7.2.zip)
 
 <img src="assets/install-guide.svg" width="100%" alt="Kurulum sırası: ZIP indir, dosyaları ayıkla, geliştirici modunu aç ve Chromium klasörünü yükle" />
 
@@ -186,12 +190,12 @@ Türkçe ve İngilizce arayüz, farklı para birimlerinin desteği.
 
 ### 1. ZIP dosyasını indir ve çıkart
 
-1. [Releases](https://github.com/t8n4/doner-metre/releases/latest) sayfasını aç, **Assets** bölümündeki `DonerMetre-v1.7.1.zip` dosyasını indir. GitHub'ın otomatik oluşturduğu `Source code (zip)` dosyası yerine bu kurulum paketini seç.
+1. [Releases](https://github.com/t8n4/doner-metre/releases/latest) sayfasını aç, **Assets** bölümündeki `DonerMetre-v1.7.2.zip` dosyasını indir. GitHub'ın otomatik oluşturduğu `Source code (zip)` dosyası yerine bu kurulum paketini seç.
 2. Windows'ta İndirilenler klasörüne git. ZIP dosyasına sağ tıkla → **Tümünü ayıkla… / Extract All…** → **Ayıkla**. macOS'ta arşivi çift tıklayarak açabilirsin.
 3. Eklentinin dosyalarını sürekli tutabileceğin bir konuma (ör. Belgeler → DonerMetre) çıkart. Ayıklanan klasörün yapısı şu şekildedir:
 
 ```text
-DonerMetre-v1.7.1/
+DonerMetre-v1.7.2/
 ├── Chromium/           ← Chrome, Brave, Edge, Opera, Vivaldi
 │   ├── manifest.json   ← Doğru klasörün içinde olmalı
 │   ├── popup.html

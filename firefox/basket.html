@@ -11,18 +11,17 @@
 <script src="basket-core.js" defer></script>
 <script src="basket.js" defer></script>
 </head>
-<body>
+<body class="basket-page">
 <header class="top">
-  <div class="brand"><img src="icons/icon48.png" alt=""><div><b>Döner Metre</b><small data-i18n="subbrand">Fiyatı yemeğe çevir.</small></div></div>
+  <div class="brand"><img src="icons/icon48.png" alt=""><b>Döner Metre</b></div>
   <div class="top-actions"><a class="text-link" href="manual.html" data-i18n="converter">Dönüştürücü</a><label class="language"><span class="sr-only" data-i18n="language">Dil</span><select id="language"><option value="tr">TR</option><option value="en">EN</option></select></label></div>
 </header>
 <main>
-  <div class="intro"><p class="eyebrow" data-i18n="eyebrow">ALIŞVERİŞ KARŞILAŞTIRICI</p><h1 data-i18n="title">Döner Sepeti</h1><p data-i18n="intro">Farklı ürünlerin toplamının kaç yemek ettiğini tek yerde gör.</p></div>
+  <div class="intro"><h1 data-i18n="title">Döner Sepeti</h1><p data-i18n="intro">Farklı ürünlerin toplamının kaç yemek ettiğini tek yerde gör.</p></div>
   <div class="basket-grid">
     <section class="panel items-panel" aria-labelledby="items-heading">
-      <div class="list-head"><div><p class="eyebrow" data-i18n="itemsEyebrow">SEPET</p><h2 id="items-heading" data-i18n="itemsTitle">Ürünlerim</h2></div><span id="item-count" class="pill">0</span></div>
       <form id="item-form">
-        <h3 id="form-heading" data-i18n="formTitle">Yeni ürün ekle</h3>
+        <h2 id="form-heading" data-i18n="formTitle">Yeni ürün ekle</h2>
         <p id="selection-note" class="selection-note" hidden></p>
         <label><span data-i18n="product">Ürün adı</span><input id="name" maxlength="100" placeholder="Örn. Kulaklık" data-placeholder="productExample" autocomplete="off"></label>
         <div class="form-fields">
@@ -33,12 +32,13 @@
         <div class="form-buttons"><button id="add" class="primary" type="submit" data-i18n="add">Sepete ekle</button><button id="cancel-edit" class="outline" type="button" data-i18n="cancel" hidden>Vazgeç</button></div>
         <p id="form-status" class="hint" role="status" aria-live="polite"></p>
       </form>
+      <div class="list-head items-head"><h2 id="items-heading" data-i18n="itemsTitle">Ürünlerim</h2><span id="item-count" class="item-count" aria-live="polite">0</span></div>
       <div id="items" class="items" aria-live="polite"></div>
-      <div id="empty" class="empty"><span aria-hidden="true">🛒</span><b data-i18n="emptyTitle">Sepetin henüz boş.</b><p data-i18n="emptyText">Yukarıdaki formdan veya sağ tık menüsünden bir ürün ekle.</p></div>
+      <div id="empty" class="empty"><b data-i18n="emptyTitle">Sepetin henüz boş.</b><p data-i18n="emptyText">Yukarıdaki formdan veya sağ tık menüsünden bir ürün ekle.</p></div>
       <button id="clear" class="danger clear-button" type="button" data-i18n="clear" disabled>Sepeti temizle</button>
     </section>
     <aside class="panel total-panel" aria-labelledby="total-heading">
-      <div class="list-head"><div><p class="eyebrow" data-i18n="totalEyebrow">TOPLAM</p><h2 id="total-heading" data-i18n="totalTitle">Sepet karşılığı</h2></div><span class="summary-icon" aria-hidden="true">🌯</span></div>
+      <div class="list-head"><h2 id="total-heading" data-i18n="totalTitle">Sepet karşılığı</h2></div>
       <div class="total-hero"><span id="total-label" data-i18n="total">Toplam (TL)</span><strong id="total">₺0</strong><small id="units"></small></div>
       <p id="rate-warning" class="selection-note" role="status" hidden></p>
       <div id="currency-breakdown" class="currency-breakdown"></div>

@@ -1,7 +1,50 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Döner Metre · Özel yemekler</title><link rel="stylesheet" href="custom.css"></head>
-<body><header><img src="icons/icon48.png" alt=""><div><b>Döner Metre</b><small data-c="subtitle"></small></div><a href="manual.html" data-c="calculator"></a></header>
-<main><section class="panel"><div class="head"><div><p class="eyebrow" data-c="yourMenu"></p><h1 data-c="title"></h1></div><span id="count"></span></div><p data-c="intro"></p><div id="foodList"></div></section>
-<section class="panel editor"><h2 id="formTitle"></h2><form id="customForm"><label><span data-c="name"></span><input id="foodName" required maxlength="48" placeholder="Örn. Lahmacun"></label><label><span data-c="price"></span><input id="foodPrice" required inputmode="decimal" placeholder="150"></label>
-<div class="image-row"><div id="foodPreview" aria-label="Preview"></div><div><label><span data-c="emoji"></span><input id="foodEmoji" maxlength="16" value="🍽️"></label><label class="upload"><span data-c="picture"></span><input type="file" id="foodImage" accept="image/png,image/jpeg,image/webp,image/gif"></label><button type="button" id="clearImage" class="text-button" data-c="removeImage"></button></div></div>
-<p id="imageHint" class="hint" data-c="imageHint"></p><div class="actions"><button type="submit" id="saveFood" class="primary"></button><button type="button" id="cancelEdit" data-c="cancel" hidden></button></div><p id="foodStatus" role="status"></p></form></section></main>
-<script src="price.js"></script><script src="custom.js"></script></body></html>
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Döner Metre · Özel yemekler</title>
+<link rel="icon" href="icons/icon32.png">
+<link rel="stylesheet" href="custom.css">
+<script src="price.js" defer></script>
+<script src="custom.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="icons/icon48.png" alt=""><b>Döner Metre</b></div>
+  <nav class="header-actions">
+    <a href="manual.html" data-c="calculator">Hesaplayıcı</a>
+    <label class="language"><span class="sr-only" data-c="language">Dil</span><select id="language"><option value="tr">TR</option><option value="en">EN</option></select></label>
+  </nav>
+</header>
+<main>
+  <div class="intro"><h1 data-c="title">Özel yemekler</h1><p data-c="intro">Kendi favorilerini ekle, fiyatını ve görselini belirle.</p></div>
+  <div class="workspace">
+    <section class="foods" aria-labelledby="foods-heading">
+      <div class="section-heading"><h2 id="foods-heading" data-c="yourMenu">Yemeklerin</h2><span id="count" aria-label="Count"></span></div>
+      <div id="foodList"></div>
+      <p class="hint foods-hint" data-c="selectionHint"></p>
+    </section>
+    <section class="editor" aria-labelledby="formTitle">
+      <h2 id="formTitle">Yeni yemek ekle</h2>
+      <form id="customForm">
+        <label><span data-c="name">Yemek adı</span><input id="foodName" required maxlength="48" autocomplete="off" placeholder="Örn. Lahmacun"></label>
+        <label><span data-c="price">Birim fiyat (TL)</span><input id="foodPrice" required inputmode="decimal" autocomplete="off" placeholder="150"></label>
+        <div class="image-row">
+          <div id="foodPreview" aria-label="Preview"></div>
+          <div class="image-fields">
+            <label><span data-c="emoji">Emoji / simge</span><input id="foodEmoji" maxlength="16" autocomplete="off" value="🍽️"></label>
+            <label class="upload"><span data-c="picture">Kendi görselin (isteğe bağlı)</span><input type="file" id="foodImage" accept="image/png,image/jpeg,image/webp,image/gif" aria-describedby="imageHint"></label>
+            <button type="button" id="clearImage" class="text-button" data-c="removeImage">Görseli kaldır</button>
+          </div>
+        </div>
+        <p id="imageHint" class="hint" data-c="imageHint"></p>
+        <div class="actions"><button type="submit" id="saveFood" class="primary"></button><button type="button" id="cancelEdit" data-c="cancel" hidden>Vazgeç</button></div>
+        <p id="foodStatus" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </div>
+  <footer data-c="footer">Yemekler ve görseller cihazında saklanır.</footer>
+</main>
+</body>
+</html>

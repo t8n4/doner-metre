@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.7.2
+
+### Türkçe
+- Özel Yemek ve Döner Sepeti sayfaları, Hesapla/Kart ekranıyla tutarlı sade bir tasarıma kavuştu.
+- Açık ve koyu temalar, duyarlı yerleşim; mevcut özel yemek ve sepet işlevleri korundu.
+- TR/EN README ve güncel ekran görüntüleri yenilendi.
+
+### English
+- Restyled Custom Foods and Döner Basket to match the Calculator/Card page.
+- Light and dark themes, responsive layouts; existing custom-food and basket functionality preserved.
+- Refreshed TR/EN READMEs and screenshots.
+
 ## 1.7.1
 
 ### Türkçe
