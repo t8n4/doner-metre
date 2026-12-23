@@ -2,20 +2,35 @@
 
 <img src="assets/banner.png" width="100%" alt="Döner Metre — Fiyatları yemeğe çevir" />
 
-[![Sürüm](https://img.shields.io/badge/sürüm-1.7.0-51754b?style=for-the-badge)](https://github.com/t8n4/doner-metre/releases/latest)
-[![Tarayıcı](https://img.shields.io/badge/Manifest-V3-444?style=for-the-badge)](#-kurulum)
-[![Dil](https://img.shields.io/badge/dil-TR%20%2F%20EN-ba8d54?style=for-the-badge)](#english)
-[![İndir](https://img.shields.io/badge/İNDİR-ZIP-268450?style=for-the-badge&logo=github)](https://github.com/t8n4/doner-metre/releases/latest/download/DonerMetre-v1.7.0.zip)
+[![Sürüm](https://img.shields.io/github/v/release/t8n4/doner-metre?style=for-the-badge&color=51754b&label=s%C3%BCr%C3%BCm)](https://github.com/t8n4/doner-metre/releases/latest)
+[![Tarayıcı](https://img.shields.io/badge/Manifest-V3-444?style=for-the-badge)](#kurulum)
+[![Dil](https://img.shields.io/badge/Dil-TR%20%2F%20EN-ba8d54?style=for-the-badge)](#english)
+[![İndir](https://img.shields.io/badge/ZIP-%C4%B0ndir-268450?style=for-the-badge&logo=github)](https://github.com/t8n4/doner-metre/releases/download/v1.7.0/DonerMetre-v1.7.0.zip)
 
 **Bir oyun, bir kulaklık, hatta bir koltuk... Kaç döner eder?**
 
-İnternetteki fiyatları sevdiğin yemeklerin karşılığına çeviren ücretsiz tarayıcı eklentisi.
+İnternetteki fiyatları sevdiğin yemeklerin karşılığına çeviren ücretsiz, reklamsız ve hafif tarayıcı eklentisi.
 
-[📦 İndir](https://github.com/t8n4/doner-metre/releases/latest/download/DonerMetre-v1.7.0.zip) · [Kurulum](#-kurulum) · [Özellikler](#-özellikler) · [English](#english)
+<sub>Türkçe ve İngilizce · Yerel hesaplama · İsteğe bağlı yemek modu</sub>
+
+[📦 İndir](https://github.com/t8n4/doner-metre/releases/download/v1.7.0/DonerMetre-v1.7.0.zip) · [Kurulum](#kurulum) · [Özellikler](#ozellikler) · [English](#english)
 
 </div>
 
 ---
+
+> [!TIP]
+> **İlk defa mı kuruyorsun?** ZIP dosyasını tarayıcıya sürükleme! Önce dosyaları bir klasöre ayıkla, sonra **Chromium** klasörünü paketlenmemiş uzantı olarak yükle. [Resimli kurulum rehberine atla.](#kurulum)
+
+## İçindekiler
+
+[Proje hakkında](#proje-hakkında) · [Özellikler](#ozellikler) · [Kurulum](#kurulum) · [Sorun giderme](#sorun-giderme) · [Hesaplama](#hesaplama) · [Geliştirme](#gelistirme) · [Gizlilik](#gizlilik) · [English](#english)
+
+## Proje hakkında
+
+Bir ürünün fiyatına bakarken “Bu paraya kaç döner yenir?” diye düşündüğümde aklıma Döner Metre fikri geldi. Amacım bu hesabı hızlı, eğlenceli ve kişiselleştirilebilir hale getirmekti. Her sitenin fiyat yapısı farklı olduğu için tasarımda özellikle sayfa düzenini korumaya, hesaplamayı cihazda yapmaya ve tarayıcıyı gereksiz yere yormamaya önem verdim.
+
+Döner Metre bir alışveriş veya ödeme uygulaması değil; fiyatları günlük hayatta bildiğimiz birimlerle anlamlandırmak için geliştirdiğim bir tarayıcı aracıdır. İstersen kendi yemeklerini ekleyerek tamamen kişisel bir ölçüye dönüştürebilirsin.
 
 ## 🌯 Neler yapıyor?
 
@@ -64,10 +79,20 @@ Dört hazır yemeğin tamamını ve en fazla 12 özel yemeği aynı anda seçebi
 <img src="assets/manual.png" width="100%" alt="Manuel hesaplama ve paylaşım kartı" />
 
 <details>
+<summary><b>📸 Örnek paylaşım kartı</b></summary>
+<br />
+<div align="center">
+<img src="assets/share-card.png" width="480" alt="Döner Metre tarafından hazırlanan örnek paylaşım kartı" />
+</div>
+</details>
+
+<details>
 <summary><b>Özel yemek yönetimi</b></summary>
 <br />
 <img src="assets/custom-foods.png" width="100%" alt="Yemek adı, fiyat ve kişisel görsel ekleme" />
 </details>
+
+<a name="ozellikler"></a>
 
 ## ✨ Özellikler
 
@@ -125,35 +150,106 @@ Türkçe ve İngilizce arayüz, farklı para birimlerinin desteği.
 <img src="assets/comparison.png" width="100%" alt="Eski ve güncel fiyatı yemek eşdeğeri olarak karşılaştırma" />
 </details>
 
+<a name="kurulum"></a>
+
 ## 📦 Kurulum
 
-### Chromium tabanlı tarayıcılar
+<div align="center">
 
-1. **[En güncel ZIP dosyasını indir](https://github.com/t8n4/doner-metre/releases/latest/download/DonerMetre-v1.7.0.zip)** ve arşivi bir klasöre çıkart.
-2. Tarayıcında uzantılar sayfasını aç:
+[![Güncel sürüm](https://img.shields.io/badge/GitHub-Releases-238636?style=for-the-badge&logo=github)](https://github.com/t8n4/doner-metre/releases/latest)
+[![v1.7.0 ZIP](https://img.shields.io/badge/v1.7.0-ZIP_Dosyası-BA8D54?style=for-the-badge)](https://github.com/t8n4/doner-metre/releases/download/v1.7.0/DonerMetre-v1.7.0.zip)
 
-   | Tarayıcı | Adres |
-   | --- | --- |
+<img src="assets/install-guide.svg" width="100%" alt="Kurulum sırası: ZIP indir, dosyaları ayıkla, geliştirici modunu aç ve Chromium klasörünü yükle" />
+
+</div>
+
+> [!IMPORTANT]
+> Bu paket henüz resmî eklenti mağazalarından kurulmaz. ZIP **doğrudan kurulabilir bir uzantı dosyası değildir**. ZIP'i sürüklemek veya ZIP dosyasını seçmek “Could not unzip extension for install” (Uzantı yüklenemedi) hatasına neden olabilir. Arşivin içindeki doğru klasörü çıkartarak kurmalısın.
+
+### 1. ZIP dosyasını indir ve çıkart
+
+1. [Releases](https://github.com/t8n4/doner-metre/releases/latest) sayfasını aç, **Assets** bölümündeki `DonerMetre-v1.7.0.zip` dosyasını indir. GitHub'ın otomatik oluşturduğu `Source code (zip)` dosyası yerine bu kurulum paketini seç.
+2. Windows'ta İndirilenler klasörüne git. ZIP dosyasına sağ tıkla → **Tümünü ayıkla… / Extract All…** → **Ayıkla**. macOS'ta arşivi çift tıklayarak açabilirsin.
+3. Eklentinin dosyalarını sürekli tutabileceğin bir konuma (ör. Belgeler → DonerMetre) çıkart. Ayıklanan klasörün yapısı şu şekildedir:
+
+```text
+DonerMetre-v1.7.0/
+├── Chromium/           ← Chrome, Brave, Edge, Opera, Vivaldi
+│   ├── manifest.json   ← Doğru klasörün içinde olmalı
+│   ├── popup.html
+│   ├── content.js
+│   └── ...
+└── Firefox/            ← Firefox
+    ├── manifest.json
+    └── ...
+```
+
+### 2. Chromium tabanlı tarayıcılar
+
+1. Kullandığın tarayıcının uzantılar sayfasını adres çubuğuna yaz:
+
+   | Tarayıcı | Uzantılar sayfası |
+   | :--- | :--- |
    | Chrome | `chrome://extensions` |
    | Brave | `brave://extensions` |
    | Edge | `edge://extensions` |
    | Opera | `opera://extensions` |
    | Vivaldi | `vivaldi://extensions` |
 
-3. **Geliştirici modu** seçeneğini etkinleştir.
-4. **Paketlenmemiş öğe yükle / Load unpacked** butonuna bas.
-5. Arşivden çıkan **Chromium** klasörünü seç (içinde `manifest.json` olmalı).
-6. Eklentiyi araç çubuğuna sabitle; yemekleri seç, kendi fiyatlarını gir ve mevcut sayfayı bir kez yenile.
+2. Açılan sayfada **Geliştirici modu / Developer mode** anahtarını etkinleştir. Tarayıcıya göre anahtarın yeri değişebilir.
+3. **Paketlenmemiş öğe yükle / Load unpacked** düğmesine tıkla.
+4. Birinci adımda ayıkladığın klasörü aç ve içindeki **Chromium** klasörünü seç. Dosyayı değil, doğrudan `manifest.json` içeren klasörü seçmelisin.
+5. **Klasör seç** düğmesine bas. Uzantılar sayfasında **Döner Metre** ve sürüm numarası görünüyorsa kurulum tamamdır.
+6. Araç çubuğundaki uzantılar (yapboz) menüsünden Döner Metre'yi sabitle. Simgeye tıklayıp yemekleri seç, yerel fiyatları gir ve açık bir mağaza sayfasını bir kez yenile.
 
-> Bu sürüm henüz resmî tarayıcı mağazalarında yayınlanmadı. Geliştirici modu ile yerel olarak kurulur; otomatik mağaza güncellemesi yoktur. Yeni bir sürümde ilgili klasördeki dosyaları güncelle ve uzantıyı yeniden yükle.
+### 3. Firefox (geçici geliştirici kurulumu)
 
-### Firefox (geliştirici testi)
+Firefox için ayrıca hazırlanmış paket, imzasız bir geliştirici sürümüdür (Firefox 140 ve üzeri hedeflenir):
 
-1. ZIP içindeki **Firefox** klasörünü çıkart.
-2. `about:debugging#/runtime/this-firefox` adresini aç.
-3. **Load Temporary Add-on** ile `Firefox/manifest.json` dosyasını seç.
+1. İndirdiğin ZIP'i ayıkla.
+2. Firefox'ta `about:debugging#/runtime/this-firefox` adresini aç.
+3. **Load Temporary Add-on / Geçici eklenti yükle** düğmesine tıkla.
+4. Ayıklanan **Firefox** klasöründeki `manifest.json` dosyasını seç.
+5. Eklentiyi simgesinden aç, fiyatlarını ayarla ve mağaza sayfasını yenile.
 
-Firefox'un standart sürümünde kalıcı kurulum için Mozilla imzası gerekir. Bu paket imzasızdır; geçici kurulum tarayıcı yeniden başladığında kaldırılır. Safari paketi sunulmuyor.
+Firefox'un standart sürümünde kalıcı kurulum için Mozilla imzası gerekir. Bu paket imzasızdır; geçici kurulum tarayıcı yeniden başlatıldığında kalkar. Safari paketi sunulmuyor.
+
+### 4. İlk kullanım
+
+| Yapmak istediğin | Ne yapmalısın? |
+| :--- | :--- |
+| Fiyatları yemek karşılığıyla görmek | Eklentiyi aç, yemekleri işaretle ve yerel fiyatları gir. |
+| Normal fiyatı korumak | Varsayılan ayar böyle; Döner Modu kapalı kalsın. |
+| Fiyat yerine yemek karşılığını görmek | İsteğe bağlı **Döner Modu**'nu aç. |
+| Bir fiyat algılanmıyorsa | Metni seçip sağ tıkla → Döner Metre ile dönüştür. |
+| Birden fazla ürünü karşılaştırmak | Döner Sepeti'ni aç ya da seçili fiyatı sağ tıkla sepete aktar. |
+
+### Yeni sürüme güncelleme
+
+Otomatik mağaza güncellemesi yoktur. Chromium'da ayarlarını korumak için eski uzantıyı kaldırmadan aynı klasörde güncelle:
+
+1. [Son sürümü](https://github.com/t8n4/doner-metre/releases/latest) indirip **ayrı bir klasöre** ayıkla.
+2. Yeni `Chromium` klasörünün içeriğini mevcut yüklü Chromium klasörüne kopyala. İstenen dosyaların üzerine yazılmasını onayla. Var olan klasörün yolunu değiştirme.
+3. Uzantılar sayfasından Döner Metre'nin **Yeniden yükle / Reload** düğmesine bas.
+4. Açık web sitelerini yenile. Tarayıcıdaki yerel ayarların aynı uzantı kimliğinde korunması beklenir.
+
+Firefox için yeni arşivdeki manifest ile geçici eklentiyi tekrar yükle.
+
+## Sorun giderme
+
+| Sorun | Çözüm |
+| :--- | :--- |
+| `Could not unzip extension for install` | ZIP'i tarayıcıya bırakma. Sağ tıklayıp ayıkla, sonra **Load unpacked** üzerinden `Chromium` klasörünü seç. |
+| `Manifest file is missing or unreadable` | Bir üst klasör seçilmiş olabilir. Seçtiğin klasörün doğrudan içinde `manifest.json` olmalı. |
+| Eklenti görünmüyor | Uzantılar sayfasında etkin olduğunu kontrol et ve yapboz menüsünden sabitle. |
+| Fiyatların altında karşılık görünmüyor | Sayfayı yenile; eklentinin ve site erişiminin açık, en az bir yemeğin seçili olduğunu kontrol et. Dar alanlarda fiyatın üzerine gel. |
+| Fiyat yanlış algılandı | Sitenin kullandığı fiyat biçimi farklı olabilir. Fiyatı seçip sağ tık menüsünü veya manuel hesaplayıcıyı kullan. |
+| Döviz dönüşümü güncellenmiyor | Kur ayarından otomatik yenilemeyi kontrol et; manuel yenilemeyi veya elle kur girmeyi dene. |
+| Firefox'u kapatınca eklenti kayboldu | Bu, imzasız geçici kurulumun beklenen davranışıdır. Firefox adımlarını tekrarla. |
+
+Sorunun devam etmesi durumunda [GitHub Issues](https://github.com/t8n4/doner-metre/issues) üzerinden tarayıcı adı/sürümü, eklenti sürümü, sorunlu sayfanın adresi ve mümkünse ekran görüntüsüyle bildirebilirsin. Hesap bilgilerini veya kişisel ekran içeriklerini paylaşmadan önce gizle.
+
+<a name="hesaplama"></a>
 
 ## ⚙️ Nasıl hesaplanıyor?
 
@@ -165,6 +261,8 @@ Yemek eşdeğeri = TL karşılığı / (birim fiyat × seçilen miktar)
 Örneğin 100 g et döner 350 TL ve oyun 1.050 TL ise, sonuç 3 et dönerdir. 200 g seçilirse bir porsiyon 700 TL olduğundan sonuç 1,5 olur.
 
 Kur kaynakları referans niteliğindedir, gerçek zamanlı işlem fiyatı değildir. Fiyatlar da başlangıçta tahmini olduğu için kendi bölgenin fiyatlarını girmen önerilir.
+
+<a name="gelistirme"></a>
 
 ## 🛠️ Geliştirme
 
@@ -193,6 +291,8 @@ Kurulum ZIP dosyasını kaynak koddan oluşturmak için (Python 3): `python scri
 
 Farklı siteler farklı biçimlerde fiyat gösterir. Eklenti görsel içindeki fiyatları, tarayıcının dahili sayfalarını veya bazı özel dinamik bileşenleri okuyamayabilir. Bir hata görürsen [Issues](https://github.com/t8n4/doner-metre/issues) bölümünde site adresi, tarayıcı sürümü ve mümkünse ekran görüntüsüyle bildirebilirsin.
 
+<a name="gizlilik"></a>
+
 ## 🛡️ Gizlilik
 
 Sayfa içeriği tarayıcıda işlenir. Tercihler ve kur önbelleği yerel olarak saklanır. Kur sorguları yalnızca sabit, herkese açık veri uç noktalarına yapılır. Ayrıntılar: [Gizlilik politikası](PRIVACY.md).
@@ -215,7 +315,22 @@ Sayfa içeriği tarayıcıda işlenir. Tercihler ve kur önbelleği yerel olarak
 - Price overlay designed not to alter the website layout; hover when space is tight.
 - No account, ads or analytics; page contents are processed locally.
 
-**Install:** [download the ZIP](https://github.com/t8n4/doner-metre/releases/latest/download/DonerMetre-v1.7.0.zip), extract it, open your browser's extensions page, enable Developer mode and load the **Chromium** folder. For Firefox, use the temporary add-on instructions above; the build is unsigned.
+### Installation (English)
+
+> [!IMPORTANT]
+> Do not drag the ZIP file into your browser. Extract it first. This is an unpacked developer build, not a browser-store package.
+
+1. Go to [Releases](https://github.com/t8n4/doner-metre/releases/latest) and download the `DonerMetre-v1.7.0.zip` asset (not GitHub's automatically generated source archive).
+2. Extract the ZIP to a permanent folder. It contains `Chromium/` and `Firefox/`, each with a `manifest.json`.
+3. In Chrome, Brave or Edge, open `chrome://extensions`, `brave://extensions` or `edge://extensions`. Opera and Vivaldi have their own extensions pages listed above.
+4. Enable **Developer mode**, select **Load unpacked**, then choose the extracted **Chromium folder itself**. Do not select the ZIP or its parent folder.
+5. Pin Döner Metre, customize food prices and refresh any open store pages.
+
+Firefox: open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, then select the extracted `Firefox/manifest.json`. The unsigned extension is removed when Firefox restarts.
+
+**Updating:** Download and extract the new asset to a separate folder; copy the updated Chromium files into your existing installed folder, then click **Reload** in the extensions manager and refresh active pages. Keep the existing folder location to preserve the extension ID and local settings.
+
+If the browser reports that it could not unzip the extension or cannot find its manifest, check again that you extracted the archive and selected the folder directly containing `manifest.json`.
 
 Tested on Brave; the Chromium variant is designed for compatible Chromium-based browsers. Conversion results are estimates.
 
@@ -223,6 +338,6 @@ Tested on Brave; the Chromium variant is designed for compatible Chromium-based 
 
 **Fiyatları dönere çevirenlere afiyet olsun! 🌯**
 
-[⬇️ Download](https://github.com/t8n4/doner-metre/releases/latest/download/DonerMetre-v1.7.0.zip) · [🐛 Report a bug](https://github.com/t8n4/doner-metre/issues) · [📋 Changelog](CHANGELOG.md)
+[⬇️ Download](https://github.com/t8n4/doner-metre/releases/download/v1.7.0/DonerMetre-v1.7.0.zip) · [🐛 Report a bug](https://github.com/t8n4/doner-metre/issues) · [📋 Changelog](CHANGELOG.md)
 
 </div>
